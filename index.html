@@ -1,0 +1,1683 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c81">
+<!-- v2.4w: 아이폰 사파리·홈 화면(웹주소)용 -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="보안검색 판별">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f4c81'/%3E%3Cpath d='M20 13h24v16l-12 15-12-15z' fill='%23fff'/%3E%3Ccircle cx='32' cy='27' r='5' fill='%230f4c81'/%3E%3Ccircle cx='32' cy='27' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<title>나는 보안검색원이다(관리자용)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #eef2f6;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #0f4c81;
+    --accent-soft: #e6f0fa;
+    --liq: #0284c7;
+    --liq-bg: #e0f2fe;
+    --sol: #94a3b8;
+    --sol-bg: #eef2f6;
+    --ok-bg: #dcfce7;
+    --ok-ink: #166534;
+    --no-bg: #fee2e2;
+    --no-ink: #991b1b;
+    --cond-bg: #fef3c7;
+    --cond-ink: #92400e;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b111a;
+      --surface: #131c28;
+      --surface-2: #1c2838;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #233246;
+      --accent: #60a5fa;
+      --accent-soft: #172a45;
+      --liq: #38bdf8;
+      --liq-bg: #0b2c3f;
+      --sol: #64748b;
+      --sol-bg: #1c2838;
+      --ok-bg: #14532d;
+      --ok-ink: #bbf7d0;
+      --no-bg: #7f1d1d;
+      --no-ink: #fecaca;
+      --cond-bg: #78350f;
+      --cond-ink: #fde68a;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  .wrap { max-width: 960px; margin: 0 auto; padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
+
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px 10px;
+  }
+  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; row-gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+  h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; row-gap: 3px; }
+  .badge-total { font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .ver {
+    font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.01em;
+    padding: 2px 7px 2px 8px; border-radius: 999px; line-height: 1.5;
+    background: var(--accent); color: var(--bg); white-space: nowrap;
+  }
+  .app-name { white-space: nowrap; }
+  .sub-ver { font-size: 0.8em; font-weight: 700; letter-spacing: -0.02em; }
+  @media (max-width: 430px) { h1 { font-size: 16.5px; } .ver { font-size: 9.5px; padding: 2px 6px; } }
+  @media (max-width: 380px) { h1 { font-size: 15.5px; } .badge-total { font-size: 10.5px; padding: 2px 7px; } }
+
+  .search-box { position: relative; display: flex; align-items: center; }
+  .search-box input {
+    width: 100%; padding: 10px 38px 10px 14px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+    font-size: 15px; font-family: inherit; outline: none;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+  .clear-btn {
+    position: absolute; right: 8px; border: 0; background: var(--surface-2); color: var(--muted);
+    width: 26px; height: 26px; border-radius: 999px; font-size: 14px; cursor: pointer; display: none; align-items: center; justify-content: center;
+  }
+  .clear-btn.show { display: flex; }
+
+  /* 1차 레이어: 액체류 / 비액체류 */
+  .catstrip { display: flex; gap: 6px; margin-top: 10px; }
+  .catbtn {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 7px 4px 8px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; font-size: 13px;
+    line-height: 1.15; cursor: pointer;
+  }
+  .catbtn .lbl { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .catbtn .cnum { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .catbtn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .catbtn.active .cnum { color: var(--accent); }
+  .catbtn[data-cat="liquid"].active { border-color: var(--liq); background: var(--liq-bg); color: var(--liq); }
+  .catbtn[data-cat="liquid"].active .cnum { color: var(--liq); }
+  .catbtn[data-cat="non_liquid"].active { border-color: var(--sol); background: var(--sol-bg); color: var(--ink); }
+  .catbtn[data-cat="non_liquid"].active .cnum { color: var(--ink); }
+
+  .hint { font-size: 12px; color: var(--muted); margin: 8px 2px 6px; }
+  .hint strong { color: var(--accent); }
+
+  .strip {
+    display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px;
+    scrollbar-width: none; -ms-overflow-style: none; min-width: 0;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .chip .cnt { font-size: 11px; color: var(--muted); font-family: "JetBrains Mono", monospace; }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chip.active .cnt { color: rgba(255,255,255,0.85); }
+
+  .filters { display: flex; gap: 6px; overflow-x: auto; padding-top: 2px; scrollbar-width: none; min-width: 0; }
+  .filters::-webkit-scrollbar { display: none; }
+  .fchip {
+    flex: 0 0 auto; border: 0; background: var(--surface-2); color: var(--muted);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .fchip.active { background: var(--ink); color: var(--bg); }
+
+  main { padding: 12px 16px; }
+  .status-bar { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  .sec-head {
+    position: sticky; top: var(--head-h, 190px); z-index: 5;
+    background: var(--bg); padding: 8px 2px 6px;
+    font-size: 13px; font-weight: 800; color: var(--accent);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    cursor: pointer;
+    transition: background .12s ease, transform .12s ease;
+  }
+  .card:active, .card.pressed { background: var(--surface-2); transform: scale(0.988); }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card.liq { border-left: 3px solid var(--liq); }
+  .card.sol { border-left: 3px solid transparent; }
+  .names { min-width: 0; flex: 1; }
+  .ko { font-size: 15px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+  .en { font-size: 12.5px; color: var(--muted); margin-top: 2px; word-break: break-word; }
+
+  .badges { display: flex; flex-direction: column; gap: 4px; flex: 0 0 auto; align-items: flex-end; }
+  .b {
+    font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px; white-space: nowrap;
+    min-width: 72px; text-align: center;
+  }
+  .b.o { background: var(--ok-bg); color: var(--ok-ink); }
+  .b.x { background: var(--no-bg); color: var(--no-ink); }
+  .b.c { background: var(--cond-bg); color: var(--cond-ink); }
+  .tap { font-size: 10.5px; font-weight: 700; color: var(--accent); white-space: nowrap; opacity: .9; }
+
+  .tap-hint { font-size: 11.5px; color: var(--muted); margin: -2px 0 10px; line-height: 1.5; }
+  .tap-hint b { color: var(--accent); font-weight: 700; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
+    transform: translate(-50%, 14px); max-width: min(92vw, 520px);
+    background: rgba(15, 23, 42, 0.94); color: #f8fafc;
+    border-radius: 12px; padding: 11px 14px; font-size: 13px; line-height: 1.5; text-align: center;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .28);
+    opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast b { font-weight: 800; }
+  .toast a { color: #93c5fd; font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+  /* 복사 시트: 클립보드가 막힌 화면(피클 미니앱 화면 등)에서 길게 눌러 복사 */
+  .sheet-back {
+    position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(15, 23, 42, .45); padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .sheet-back[hidden] { display: none; }
+  .sheet {
+    width: 100%; max-width: 520px; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 16px;
+    box-shadow: 0 -6px 40px rgba(15, 23, 42, .28);
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .sheet-title { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .sheet-close { border: 0; background: var(--surface-2); color: var(--muted); width: 28px; height: 28px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+  .sheet-name {
+    font-size: 17px; font-weight: 800; line-height: 1.4; word-break: keep-all;
+    padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
+    -webkit-user-select: text; user-select: text;
+  }
+  .sheet-hint { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 8px 2px 10px; }
+  .sheet-hint b { color: var(--accent); }
+  .sheet-link {
+    display: block; text-align: center; text-decoration: none;
+    font-size: 13.5px; font-weight: 800; color: var(--bg); background: var(--accent);
+    border-radius: 11px; padding: 11px 12px;
+  }
+
+  .empty { text-align: center; padding: 48px 16px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .empty b { color: var(--ink); }
+  footer { padding: 12px 16px 24px; font-size: 12px; color: var(--muted); line-height: 1.6; border-top: 1px solid var(--line); margin-top: 16px; }
+  footer .legend { display: flex; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+  footer .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  footer .dot { width: 5px; height: 14px; border-radius: 2px; display: inline-block; }
+  footer .dot.l { background: var(--liq); }
+  footer .dot.s { background: var(--sol); }
+
+  /* ══ v1.3~v2.3: 탭 · 사진 판별 ════════════════════════ */
+  .tabs { display: flex; gap: 6px; padding: 4px; border-radius: 12px; background: var(--surface-2); margin: 0 0 10px; }
+  .tab {
+    flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px;
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 800;
+    font-size: 13.5px; padding: 8px 4px; border-radius: 9px; cursor: pointer;
+  }
+  .tab.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 5px rgba(15,23,42,.12); }
+  [hidden] { display: none !important; }
+  .hin { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  #photoMain { padding: 14px 16px 20px; }
+  .shoot-box { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .shoot-main {
+    width: 100%; border: 0; border-radius: 16px; padding: 21px 16px; cursor: pointer;
+    background: var(--accent); color: #fff; font: inherit; font-weight: 900; font-size: 20px; letter-spacing: -.01em;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    box-shadow: 0 6px 20px rgba(15,76,129,.26);
+  }
+  .shoot-main:active { transform: scale(.985); }
+  .shoot-sub {
+    width: 100%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 13px; padding: 13px 12px; font: inherit; font-weight: 800; font-size: 14.5px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+  }
+  /* v2.1: [🔍 구글 렌즈 열기] — 앱은 네이티브, 웹·미니앱은 https://lens.google.com 링크 */
+  .shoot-lens { border-color: var(--accent); color: var(--accent); font-weight: 900; }
+  .lenshint { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin: 0; padding: 0 2px; text-align: center; }
+  .preview { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+  .preview img { display: block; width: 100%; max-height: 44vh; object-fit: contain; border-radius: 9px; background: var(--surface-2); }
+  .preview-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .preview-meta .sz { font-family: "JetBrains Mono", monospace; }
+  .mini-btn {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 9px; padding: 7px 11px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .analyze {
+    width: 100%; border: 0; border-radius: 14px; padding: 16px 14px; margin: 2px 0 12px; cursor: pointer;
+    background: var(--ink); color: var(--bg); font: inherit; font-weight: 900; font-size: 16.5px;
+  }
+  .analyze[disabled] { opacity: .5; cursor: default; }
+  .gstatus {
+    display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: var(--muted); line-height: 1.55;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; margin-bottom: 12px;
+  }
+  .gstatus.error { color: var(--no-ink); background: var(--no-bg); border-color: transparent; }
+  .gstatus.warn { color: var(--cond-ink); background: var(--cond-bg); border-color: transparent; }
+  .spinner {
+    width: 15px; height: 15px; border-radius: 50%; flex: 0 0 auto; margin-top: 2px;
+    border: 2.5px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 결과 카드 */
+  .rcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px 14px; margin-bottom: 10px; }
+  .rhead { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .rnum { font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 7px; padding: 3px 7px; }
+  .rlabel { font-size: 13.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
+  .rname { font-size: 21px; font-weight: 900; line-height: 1.28; letter-spacing: -.02em; word-break: keep-all; }
+  .rname .spec { font-size: 18px; font-weight: 900; color: var(--accent); white-space: nowrap; }
+  .rsub { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.5; word-break: break-word; }
+  .tagrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+  .tag.o { background: var(--ok-bg); color: var(--ok-ink); }
+  .tag.x { background: var(--no-bg); color: var(--no-ink); }
+  .tag.c { background: var(--cond-bg); color: var(--cond-ink); }
+  .tag.q { background: var(--surface-2); color: var(--ink); border: 1.5px dashed var(--muted); }
+  .tag.big { font-size: 18px; font-weight: 900; padding: 7px 15px; letter-spacing: -.02em; }
+  .catrow { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .catbadge {
+    display: inline-block; max-width: 100%; font-size: 18px; font-weight: 900; letter-spacing: -.02em; line-height: 1.25;
+    padding: 8px 15px; border-radius: 11px; background: var(--cond-bg); color: var(--cond-ink); word-break: keep-all;
+  }
+  .catbadge.q { background: var(--surface-2); color: var(--ink); border: 2px dashed var(--no-ink); }
+
+  /* ③ 반입 여부 — 큼직한 2열 판정 박스 */
+  .vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 10px; }
+  .vbox {
+    border: 2px solid var(--line); border-radius: 14px; padding: 11px 10px 12px; background: var(--surface-2);
+    min-width: 0; text-align: center;
+  }
+  .vbox .vk { font-size: 14.5px; font-weight: 900; color: var(--ink); letter-spacing: -.02em; line-height: 1.25; }
+  .vbox .vv { font-size: 20px; font-weight: 900; letter-spacing: -.03em; line-height: 1.2; margin-top: 6px; }
+  .vbox .vw { font-size: 14px; font-weight: 800; line-height: 1.35; margin-top: 5px; word-break: keep-all; }
+  .vbox.o { background: var(--ok-bg); border-color: var(--ok-ink); }
+  .vbox.o .vv, .vbox.o .vw { color: var(--ok-ink); }
+  .vbox.x { background: var(--no-bg); border-color: var(--no-ink); }
+  .vbox.x .vv, .vbox.x .vw { color: var(--no-ink); }
+  .vbox.c { background: var(--cond-bg); border-color: var(--cond-ink); }
+  .vbox.c .vv, .vbox.c .vw { color: var(--cond-ink); }
+  .vbox.q { background: var(--surface-2); border: 2px dashed var(--muted); }
+  .vbox.q .vv { color: var(--ink); }
+  .vbox.q .vk { color: var(--muted); }
+  @media (max-width: 370px) {
+    .vbox { padding: 9px 6px 10px; }
+    .vbox .vk { font-size: 13.5px; }
+    .vbox .vv { font-size: 18.5px; }
+    .vbox .vw { font-size: 13px; }
+    .rname { font-size: 19.5px; }
+    .rname .spec { font-size: 17px; }
+    .catbadge { font-size: 17px; padding: 7px 12px; }
+  }
+  .limitline {
+    font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink);
+    background: var(--accent-soft); border-radius: 11px; padding: 10px 12px; margin: 0 0 2px;
+  }
+  .limitline b { color: var(--accent); }
+  /* ① 물품 용도·특징 */
+  .usage {
+    margin-top: 11px; padding: 11px 12px; border-radius: 11px; background: var(--surface-2);
+    border-left: 4px solid var(--accent); font-size: 15.5px; font-weight: 700; line-height: 1.5;
+    color: var(--ink); word-break: keep-all;
+  }
+  .usage .uk { display: block; font-size: 12.5px; font-weight: 900; color: var(--muted); letter-spacing: -.01em; margin-bottom: 3px; }
+  /* v2.1: [별표 1의2] LAGs 제외물품 예외 안내 — 결과 카드 ③ 전용 (v2.2에서 탭 하단 고정 카드는 제거) */
+  .lagsbox {
+    margin: 0 0 9px; padding: 10px 12px; border-radius: 11px;
+    background: var(--ok-bg); color: var(--ok-ink); border: 1.5px solid var(--ok-ink);
+    font-size: 14.5px; font-weight: 800; line-height: 1.45; word-break: keep-all;
+  }
+  .lagsbox .lbt { display: block; font-size: 12.5px; font-weight: 900; letter-spacing: -.01em; margin-bottom: 3px; }
+  .lagsbox .lnote { display: block; margin-top: 5px; font-size: 13.5px; font-weight: 700; }
+  /* ③ 판정 이유 */
+  .whybox {
+    font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--ink); margin: 0 0 8px;
+    padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--line); background: var(--surface);
+    word-break: keep-all;
+  }
+  .whybox b { display: block; font-size: 12.5px; font-weight: 900; color: var(--muted); letter-spacing: -.01em; margin-bottom: 3px; }
+  .db { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line); }
+  .db-title { font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 7px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .db-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+    padding: 11px 12px; border-radius: 11px; background: var(--surface-2); margin-bottom: 6px;
+    cursor: pointer; text-align: left; border: 0; font: inherit; color: var(--ink);
+  }
+  .db-item:active { transform: scale(.99); }
+  .db-item .nm { font-size: 15px; font-weight: 800; min-width: 0; word-break: keep-all; line-height: 1.35; }
+  .db-item .bs { display: flex; gap: 4px; flex: 0 0 auto; }
+  .db-item .b { min-width: 0; font-size: 12.5px; font-weight: 900; padding: 4px 7px; }
+  .db-empty { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .lawhead {
+    font-size: 16.5px; font-weight: 900; line-height: 1.45; letter-spacing: -.02em; color: var(--ink);
+    word-break: keep-all; margin: 0;
+  }
+  .lawhead .ref { color: var(--accent); }
+  .laws { margin: 0; padding: 0; list-style: none; }
+  .laws li { font-size: 14.5px; line-height: 1.55; padding: 9px 0; border-top: 1px dashed var(--line); color: var(--ink); }
+  .laws li:first-child { border-top: 0; padding-top: 0; }
+  .laws b { font-size: 14.5px; color: var(--accent); }
+  .fixnote { margin-top: 12px; padding: 11px 12px; border-radius: 11px; background: var(--cond-bg); color: var(--cond-ink); font-size: 13.5px; line-height: 1.6; font-weight: 700; word-break: keep-all; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .act {
+    flex: 1 1 46%; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
+    border: 0; border-radius: 11px; padding: 13px 10px; font: inherit; font-size: 15px; font-weight: 800;
+    cursor: pointer; background: var(--accent); color: #fff; text-decoration: none;
+  }
+  .act.ghost { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); }
+  .rheadline { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 8px; font-size: 12.5px; color: var(--muted); }
+  .raw { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .raw summary { cursor: pointer; }
+  .raw pre { white-space: pre-wrap; word-break: break-word; background: var(--surface-2); border-radius: 9px; padding: 9px; font-size: 11.5px; line-height: 1.5; margin: 6px 0 0; }
+  /* 판단 근거 더 보기 (접힘) */
+  .rdet { margin-top: 11px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 14px; color: var(--muted); }
+  .rdet summary { cursor: pointer; font-weight: 800; font-size: 13.5px; }
+  .rdet div { margin-top: 7px; line-height: 1.55; }
+  .rdet b { color: var(--ink); }
+
+  /* API 키 설정 (접이식) */
+  .keyset { border: 1px solid var(--line); background: var(--surface); border-radius: 13px; margin-top: 14px; overflow: hidden; }
+  .keyset-head {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 800;
+    padding: 12px 13px; cursor: pointer;
+  }
+  .key-state { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); margin-left: 5px; }
+  .key-state.on { background: var(--ok-bg); color: var(--ok-ink); }
+  .keyset-body { padding: 0 13px 13px; border-top: 1px solid var(--line); }
+  .steps { margin: 11px 0; padding-left: 17px; font-size: 12.5px; line-height: 1.65; color: var(--ink); }
+  .steps li { margin-bottom: 4px; }
+  .steps a { color: var(--accent); font-weight: 800; }
+  .keyfield { display: flex; gap: 6px; align-items: center; }
+  .keyfield input {
+    flex: 1 1 auto; min-width: 0; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 10px; padding: 11px 12px; font: inherit; font-size: 13.5px;
+  }
+  .keyfield input:focus { border-color: var(--accent); outline: none; }
+  .keyrow { display: flex; gap: 6px; margin-top: 8px; }
+  .keyrow .mini-btn { flex: 1 1 0; padding: 10px; font-size: 13px; }
+  .keyrow .mini-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .keynote { font-size: 11.5px; color: var(--muted); line-height: 1.65; margin: 10px 0 0; }
+  .banner { display: flex; gap: 8px; font-size: 12px; line-height: 1.6; padding: 11px 12px; border-radius: 12px; background: var(--cond-bg); color: var(--cond-ink); margin: 14px 0 0; font-weight: 600; }
+  .disclaimer { font-size: 11px; color: var(--muted); line-height: 1.65; margin: 12px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="head">
+    <div class="title-row">
+      <h1><span class="app-name">🛡️ 나는 보안검색원이다<span class="sub-ver">(관리자용)</span></span><span class="ver" title="앱 버전 2.3">v2.3</span></h1>
+      <span class="badge-total" id="totalBadge">524건</span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab active" type="button" id="tabDict" data-tab="dict" role="tab" aria-selected="true">📋 물품 사전</button>
+      <button class="tab" type="button" id="tabPhoto" data-tab="photo" role="tab" aria-selected="false">📸 사진 판별</button>
+    </nav>
+
+    <div id="dictHead">
+    <div class="search-box">
+      <input id="q" type="search" placeholder="품목명·영문·초성 검색 (예: 라이타, ㄹㅇㅌ, 배터리)" autocomplete="off">
+      <button class="clear-btn" id="clearBtn" aria-label="지우기">✕</button>
+    </div>
+
+    <div class="catstrip" id="catStrip">
+      <button class="catbtn" data-cat="all"><span class="lbl">📚 전체</span><span class="cnum">524</span></button>
+      <button class="catbtn" data-cat="liquid"><span class="lbl">💧 액체류</span><span class="cnum">199</span></button>
+      <button class="catbtn" data-cat="non_liquid"><span class="lbl">📦 비액체류</span><span class="cnum">325</span></button>
+    </div>
+
+    <div class="hint" id="hint">자음을 누르거나 비슷하게 검색해도 찾아드려요 (예: <strong>라이타</strong> → 라이터)</div>
+    <div class="strip" id="choStrip"></div>
+    <div class="filters" id="filterStrip">
+      <button class="fchip active" data-f="all">전체</button>
+      <button class="fchip" data-f="cabin-o">기내 반입 O</button>
+      <button class="fchip" data-f="cabin-x">기내 반입 X</button>
+      <button class="fchip" data-f="checked-o">부치는짐 O</button>
+      <button class="fchip" data-f="checked-x">부치는짐 X</button>
+      <button class="fchip" data-f="cond">조건부·공란</button>
+    </div>
+    </div>
+  </header>
+
+  <main id="dictMain">
+    <div class="status-bar">
+      <span id="countText"></span>
+      <span>기내 = 휴대 · 부치는짐 = 위탁</span>
+    </div>
+    <div class="tap-hint" id="tapHint"></div>
+    <div id="list"></div>
+  </main>
+
+  <main id="photoMain" hidden>
+    <!-- 1) 현장에서 바로: 큰 촬영 버튼 -->
+    <div class="shoot-box">
+      <button class="shoot-main" type="button" id="btnShoot">📷 사진 찍기</button>
+      <button class="shoot-sub" type="button" id="btnAlbum">🖼 앨범에서 선택</button>
+      <a class="shoot-sub shoot-lens" id="btnLens" href="https://lens.google.com" target="_blank" rel="noopener" data-lens>🔍 구글 렌즈 열기</a>
+      <p class="lenshint">렌즈로 제품명·라벨을 먼저 확인한 뒤, 이 화면에서 사진을 찍으면 반입 여부까지 판별해 드려요.</p>
+    </div>
+    <input id="fileCamera" type="file" accept="image/*" capture="environment" class="hin">
+    <input id="fileAlbum" type="file" accept="image/*" class="hin">
+
+    <div class="preview" id="previewBox" hidden>
+      <img id="previewImg" alt="선택한 사진 미리보기">
+      <div class="preview-meta">
+        <span class="sz" id="previewSize"></span>
+        <button class="mini-btn" type="button" id="btnClearPhoto">다시 고르기</button>
+      </div>
+    </div>
+
+    <button class="analyze" type="button" id="btnAnalyze" hidden>🔍 물품 판별하기</button>
+    <div class="gstatus" id="gStatus" hidden></div>
+    <div id="resultBox" hidden></div>
+
+    <div class="banner" id="envBanner" hidden>
+      <span>⚠️</span>
+      <span>지금 이 화면(피클 미니앱)은 바깥 인터넷이 막혀 있어 AI 판별이 안 될 수 있어요. 아이폰·PC는 웹주소 <b>psk3031-jpg.github.io/avsec365</b> 를, 현장 안드로이드는 앱 <b>v2.3 (APK)</b>을 쓰세요.</span>
+    </div>
+
+    <!-- 2) API 키 설정 (기본은 접힘, 키가 없을 때만 펼침) -->
+    <section class="keyset" id="keySet">
+      <button class="keyset-head" type="button" id="keyToggle" aria-expanded="false" aria-controls="keyBody">
+        <span>⚙️ Gemini API 키 설정 <span class="key-state" id="keyState">미설정</span></span>
+        <span id="keyCaret">▾</span>
+      </button>
+      <div class="keyset-body" id="keyBody" hidden>
+        <ol class="steps">
+          <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 를 엽니다.</li>
+          <li>Google 계정으로 로그인하고 <b>Create API key</b>를 누릅니다.</li>
+          <li>키(<b>AIza…</b>)를 복사해 아래에 붙여넣고 <b>저장</b>합니다. (무료 티어)</li>
+        </ol>
+        <div class="keyfield">
+          <input id="keyInput" type="password" placeholder="AIza... 붙여넣기" autocomplete="off" spellcheck="false">
+          <button class="mini-btn" type="button" id="keyEye">보기</button>
+        </div>
+        <div class="keyrow">
+          <button class="mini-btn primary" type="button" id="keySave">저장</button>
+          <button class="mini-btn" type="button" id="keyDel">삭제</button>
+        </div>
+        <p class="keynote">키는 이 기기의 저장소(localStorage)에만 남고 저희 쪽으로 보내지 않아요. 사진과 키는 Google Gemini API로만 전송됩니다.<br>사용 모델: <b>gemini-3.5-flash-lite</b> (무료 티어 · 실패 시 자동 대체)</p>
+      </div>
+    </section>
+
+    <p class="disclaimer">AI 판별은 참고용입니다. 최종 반입 여부는 항공보안365 공식 앱/정보시스템 게시 기준과 검색감독관 판단에 따릅니다.</p>
+  </main>
+
+  <footer>
+    <div class="legend">
+      <span><i class="dot l"></i> 액체류</span><span><i class="dot s"></i> 비액체류</span>
+    </div>
+    <b>v2.3</b> — 앱 이름을 <b>나는 보안검색원이다(관리자용)</b>으로 바꿨습니다. 물품 사전 524건·사진 판별 기능은 v2.2와 같습니다.<br>
+    <b>v2.2</b> — [📸 사진 판별] 탭 아래에 늘 떠 있던 [별표 1의2] 참고 카드를 화면에서 없애 깔끔하게 정리했습니다. 100ml를 넘어도 되는 약품·식이처방식 판정과 결과 카드의 [별표 1의2] 예외 안내는 그대로 동작합니다.<br>
+    <b>v2.1</b> — [별표 1의2] LAGs 제외물품(처방·시판 약품, 의료목적 비의약품, 유아·환자 식이처방식) 예외 기준과 외국어(러시아어·일본어·중국어·아랍어·베트남어 등) 라벨 번역 판독을 더하고, [🔍 구글 렌즈 열기] 버튼을 넣었습니다. 📸 사진 판별 결과는 현장에서 크게 읽도록 정리(제품명·용량 → 카테고리 → 객실 휴대/위탁 수하물 판정 → 간결한 법적 근거·비슷한 사전 품목). 물품을 누르면 품목명이 복사되고 항공보안365 공식 앱(미설치 시 Play 스토어)으로 이어집니다.<br>
+    출처: 한국교통안전공단 항공보안365(avsec365.or.kr) 기내 반입금지 물품 DB 전체 524건(2026-12-13 기준).<br>
+    ‘기준확인’ 표시는 액체류(100ml), 배터리 용량(Wh) 등 조건에 따라 달라져 사이트상 공란으로 안내되는 항목입니다.<br>
+    분류 기준: ICAO·국토교통부·인천국제공항 안내 — 액체·겔·페이스트·크림·로션·스프레이, 가스·연료 충전 용기, 수분을 머금은 음식(김치·장류·젓갈·통조림 등), 액상 의약품 = <b>액체류</b>.
+    고체 물체(칼·공구·총기·전자기기·배터리·라이터·성냥)와 고체 음식·분말 = <b>비액체류</b>.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet-back" id="sheetBack" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div class="sheet-title" id="sheetTitle">품목명 복사</div>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-name" id="sheetName"></div>
+    <div class="sheet-hint" id="sheetHint">이름을 <b>길게 눌러 복사</b>한 뒤, 항공보안365 검색창에 붙여넣으세요.</div>
+    <a class="sheet-link" id="sheetLink" href="https://www.avsec365.or.kr/avsc/airsforbid/list.do" target="_blank" rel="noopener">항공보안365 공식 사이트 열기 ↗</a>
+  </div>
+</div>
+
+<script>
+const ITEMS = [{"name":"가그린(구강세정제) Garglin(Mouthwash)","ko":"가그린(구강세정제)","en":"Garglin(Mouthwash)","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"가스 고데기 여분 리필 Gas refill for hair curler","ko":"가스 고데기 여분 리필","en":"Gas refill for hair curler","initial":"ㄱ","cabin":"x","checked":"x","category":"liquid"},{"name":"가스 고데기(탄화수소가스) Hair curlers containing hydrocarbon gas","ko":"가스 고데기(탄화수소가스)","en":"Hair curlers containing hydrocarbon gas","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"가스조절기 Gas regulator","ko":"가스조절기","en":"Gas regulator","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"가스충전식 총 Gas gun","ko":"가스충전식 총","en":"Gas gun","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"가위(날길이 6cm 이하) Scissors with blades of 6cm or less","ko":"가위(날길이 6cm 이하)","en":"Scissors with blades of 6cm or less","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"가위(날길이 6cm 초과) Scissors with blades longer than 6cm","ko":"가위(날길이 6cm 초과)","en":"Scissors with blades longer than 6cm","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"간장 Soy sauce","ko":"간장","en":"Soy sauce","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"갈치액젓 Hairtail aekjeot","ko":"갈치액젓","en":"Hairtail aekjeot","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"감자칼 Potato knife peeler","ko":"감자칼","en":"Potato knife peeler","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"갓김치 Leaf mustard kimchi","ko":"갓김치","en":"Leaf mustard kimchi","initial":"ㄱ","cabin":"x","checked":"o","category":"liquid"},{"name":"개머리판 A butt plate of a rifle","ko":"개머리판","en":"A butt plate of a rifle","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"갤럭시노트7 Galaxy Note7","ko":"갤럭시노트7","en":"Galaxy Note7","initial":"ㄱ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"격발뇌관 Percussion cap","ko":"격발뇌관","en":"Percussion cap","initial":"ㄱ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"견과류 망치 nutcracker","ko":"견과류 망치","en":"nutcracker","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"경유 Diesel oil","ko":"경유","en":"Diesel oil","initial":"ㄱ","cabin":"x","checked":"x","category":"liquid"},{"name":"경찰봉 Billy club","ko":"경찰봉","en":"Billy club","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"고체 사탕 Solid candy","ko":"고체 사탕","en":"Solid candy","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"고체 초콜릿 Solid chocolate","ko":"고체 초콜릿","en":"Solid chocolate","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"고체 치즈 Cheese(Solid)","ko":"고체 치즈","en":"Cheese(Solid)","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"고추 스프레이 Pepper spray","ko":"고추 스프레이","en":"Pepper spray","initial":"ㄱ","cabin":"x","checked":"o","category":"liquid"},{"name":"고추장 Red pepper paste","ko":"고추장","en":"Red pepper paste","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"곤봉 Goshes","ko":"곤봉","en":"Goshes","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"곤약젤리 Konjac jelly","ko":"곤약젤리","en":"Konjac jelly","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"골프 스윙 연습기 Golf swing trainers","ko":"골프 스윙 연습기","en":"Golf swing trainers","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"골프공 Golf ball","ko":"골프공","en":"Golf ball","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"골프채 Golf clubs","ko":"골프채","en":"Golf clubs","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"골프채 헤드 golf club heads","ko":"골프채 헤드","en":"golf club heads","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"곰탕 Gomguck","ko":"곰탕","en":"Gomguck","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"공 Ball","ko":"공","en":"Ball","initial":"ㄱ","cabin":"","checked":"","category":"non_liquid"},{"name":"공구 Tool","ko":"공구","en":"Tool","initial":"ㄱ","cabin":"","checked":"","category":"non_liquid"},{"name":"공기 실린더 Air cylinder","ko":"공기 실린더","en":"Air cylinder","initial":"ㄱ","cabin":"o","checked":"o","category":"liquid"},{"name":"공이 Firing pin","ko":"공이","en":"Firing pin","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"공포탄 Blank ammunitionn","ko":"공포탄","en":"Blank ammunitionn","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"과도 Fruit knife","ko":"과도","en":"Fruit knife","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"과일 Fruit","ko":"과일","en":"Fruit","initial":"ㄱ","cabin":"","checked":"","category":"non_liquid"},{"name":"과즙음료 Fruit juice","ko":"과즙음료","en":"Fruit juice","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"구강세정제 Mouthwash","ko":"구강세정제","en":"Mouthwash","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"구두약 Shoes liquid polish","ko":"구두약","en":"Shoes liquid polish","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"구두크림 Shoes cream polish","ko":"구두크림","en":"Shoes cream polish","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"국궁 A bow of reverence","ko":"국궁","en":"A bow of reverence","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"굴액젓 Oyster aekjeot","ko":"굴액젓","en":"Oyster aekjeot","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"권총 Gun","ko":"권총","en":"Gun","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"귤 Mandarin","ko":"귤","en":"Mandarin","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"그라인더날(마모용) Grinder blades (for wear and tear)","ko":"그라인더날(마모용)","en":"Grinder blades (for wear and tear)","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"그라인더날(절단용) Grinder blades (for cutting)","ko":"그라인더날(절단용)","en":"Grinder blades (for cutting)","initial":"ㄱ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"기상용 수은기압계 Weather mercury-barometer","ko":"기상용 수은기압계","en":"Weather mercury-barometer","initial":"ㄱ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"기상용 수은온도계 Weather mercury-thermometer","ko":"기상용 수은온도계","en":"Weather mercury-thermometer","initial":"ㄱ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"기침 억제시럽 Cough syrup","ko":"기침 억제시럽","en":"Cough syrup","initial":"ㄱ","cabin":"","checked":"","category":"liquid"},{"name":"기타 군사 폭발 용품 Other military explosive items","ko":"기타 군사 폭발 용품","en":"Other military explosive items","initial":"ㄱ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"기폭장치류 Denotes","ko":"기폭장치류","en":"Denotes","initial":"ㄱ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"김 Laver","ko":"김","en":"Laver","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"김밥 Gimbap","ko":"김밥","en":"Gimbap","initial":"ㄱ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"김치 Kimchis","ko":"김치","en":"Kimchis","initial":"ㄱ","cabin":"x","checked":"o","category":"liquid"},{"name":"까나리액젓 Kanari aekjeot","ko":"까나리액젓","en":"Kanari aekjeot","initial":"ㄲ","cabin":"","checked":"","category":"liquid"},{"name":"깍두기 Kkakdugi","ko":"깍두기","en":"Kkakdugi","initial":"ㄲ","cabin":"","checked":"","category":"liquid"},{"name":"깻잎 통조림 Canned sesame leaves","ko":"깻잎 통조림","en":"Canned sesame leaves","initial":"ㄲ","cabin":"","checked":"","category":"liquid"},{"name":"꽁치 통조림 Canned saury","ko":"꽁치 통조림","en":"Canned saury","initial":"ㄲ","cabin":"","checked":"","category":"liquid"},{"name":"꿀 Honey","ko":"꿀","en":"Honey","initial":"ㄲ","cabin":"","checked":"","category":"liquid"},{"name":"끌(끌길이 6cm 이하) Chisel with a blade of 6cm or less","ko":"끌(끌길이 6cm 이하)","en":"Chisel with a blade of 6cm or less","initial":"ㄲ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"끌(끌길이 6cm 초과) Chisel with a blade longer than 6cm","ko":"끌(끌길이 6cm 초과)","en":"Chisel with a blade longer than 6cm","initial":"ㄲ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"나무막대(청소도구, 밀대) wooden stick","ko":"나무막대(청소도구, 밀대)","en":"wooden stick","initial":"ㄴ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"내복약 Internal medicine","ko":"내복약","en":"Internal medicine","initial":"ㄴ","cabin":"","checked":"","category":"liquid"},{"name":"냄새제거제(스프레이 타입) Deodorant spray","ko":"냄새제거제(스프레이 타입)","en":"Deodorant spray","initial":"ㄴ","cabin":"","checked":"","category":"liquid"},{"name":"네일건 Nail Gun","ko":"네일건","en":"Nail Gun","initial":"ㄴ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"네일니퍼 Nail nipper","ko":"네일니퍼","en":"Nail nipper","initial":"ㄴ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"네일드릴 Nail Drill","ko":"네일드릴","en":"Nail Drill","initial":"ㄴ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"노리쇠 뭉치 Bolt carrier","ko":"노리쇠 뭉치","en":"Bolt carrier","initial":"ㄴ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"노트북 Lap Top","ko":"노트북","en":"Lap Top","initial":"ㄴ","cabin":"","checked":"","category":"non_liquid"},{"name":"농구공 Basketball","ko":"농구공","en":"Basketball","initial":"ㄴ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"농약 Agricultural pesticide","ko":"농약","en":"Agricultural pesticide","initial":"ㄴ","cabin":"x","checked":"x","category":"liquid"},{"name":"농축우유 Condensed milk","ko":"농축우유","en":"Condensed milk","initial":"ㄴ","cabin":"","checked":"","category":"liquid"},{"name":"뇌관 Blasting caps","ko":"뇌관","en":"Blasting caps","initial":"ㄴ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"눈썹정리용 칼 Eyebrow knives","ko":"눈썹정리용 칼","en":"Eyebrow knives","initial":"ㄴ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"니퍼(총길이 10cm 이하) Nipper(10cm or less)","ko":"니퍼(총길이 10cm 이하)","en":"Nipper(10cm or less)","initial":"ㄴ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"니퍼(총길이 10cm 초과) Nipper(longer than 10cm)","ko":"니퍼(총길이 10cm 초과)","en":"Nipper(longer than 10cm)","initial":"ㄴ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"다목적 칼(다용도 칼) Utility knife","ko":"다목적 칼(다용도 칼)","en":"Utility knife","initial":"ㄷ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"다시마국물 Kelp soup","ko":"다시마국물","en":"Kelp soup","initial":"ㄷ","cabin":"","checked":"","category":"liquid"},{"name":"다이너마이트 Dynamite","ko":"다이너마이트","en":"Dynamite","initial":"ㄷ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"다트(송곳날이 있는 경우) Sharp-pointed darts","ko":"다트(송곳날이 있는 경우)","en":"Sharp-pointed darts","initial":"ㄷ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"당구공 Billiard ball","ko":"당구공","en":"Billiard ball","initial":"ㄷ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"당구큐 Billiard cues","ko":"당구큐","en":"Billiard cues","initial":"ㄷ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"대바늘 Bamboo knitting needle","ko":"대바늘","en":"Bamboo knitting needle","initial":"ㄷ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"대형 곽성냥 Large packet of matches","ko":"대형 곽성냥","en":"Large packet of matches","initial":"ㄷ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"대형 일회용 라이터 Big lighter","ko":"대형 일회용 라이터","en":"Big lighter","initial":"ㄷ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"데오드란트(스프레이 타입) Deodorant spray","ko":"데오드란트(스프레이 타입)","en":"Deodorant spray","initial":"ㄷ","cabin":"","checked":"","category":"liquid"},{"name":"도끼 Ax","ko":"도끼","en":"Ax","initial":"ㄷ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"도우 Dough","ko":"도우","en":"Dough","initial":"ㄷ","cabin":"","checked":"","category":"liquid"},{"name":"도화선 Fuse","ko":"도화선","en":"Fuse","initial":"ㄷ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"독극물 Poisons","ko":"독극물","en":"Poisons","initial":"ㄷ","cabin":"x","checked":"x","category":"liquid"},{"name":"돌(수석) Viewing Stone","ko":"돌(수석)","en":"Viewing Stone","initial":"ㄷ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"된장 Soybean paste","ko":"된장","en":"Soybean paste","initial":"ㄷ","cabin":"","checked":"","category":"liquid"},{"name":"둥근날을 가진 버터칼 Round-bladed butter knife","ko":"둥근날을 가진 버터칼","en":"Round-bladed butter knife","initial":"ㄷ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"드라이아이스 Dry ice","ko":"드라이아이스","en":"Dry ice","initial":"ㄷ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"드릴날 (총길이 6cm 이하) Drill bit (6cm or less)","ko":"드릴날 (총길이 6cm 이하)","en":"Drill bit (6cm or less)","initial":"ㄷ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"드릴날 (총길이 6cm 초과) Drill bit (longer than 6cm)","ko":"드릴날 (총길이 6cm 초과)","en":"Drill bit (longer than 6cm)","initial":"ㄷ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"드릴류 Drills","ko":"드릴류","en":"Drills","initial":"ㄷ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"드릴부품 Drill parts","ko":"드릴부품","en":"Drill parts","initial":"ㄷ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"등산용 스틱(등산스틱) Alpenstock","ko":"등산용 스틱(등산스틱)","en":"Alpenstock","initial":"ㄷ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"등산용 아이젠 Climbing irons","ko":"등산용 아이젠","en":"Climbing irons","initial":"ㄷ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"등유 Kerosene oil","ko":"등유","en":"Kerosene oil","initial":"ㄷ","cabin":"x","checked":"x","category":"liquid"},{"name":"디젤 Diesel oil","ko":"디젤","en":"Diesel oil","initial":"ㄷ","cabin":"x","checked":"x","category":"liquid"},{"name":"딸기 Strawberry","ko":"딸기","en":"Strawberry","initial":"ㄸ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"떡 Rice cake","ko":"떡","en":"Rice cake","initial":"ㄸ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"라면 Ramen","ko":"라면","en":"Ramen","initial":"ㄹ","cabin":"","checked":"","category":"non_liquid"},{"name":"라이터 가스 연료 Lighter gas refills","ko":"라이터 가스 연료","en":"Lighter gas refills","initial":"ㄹ","cabin":"x","checked":"x","category":"liquid"},{"name":"라이터 액체 연료 Lighter fluid refills","ko":"라이터 액체 연료","en":"Lighter fluid refills","initial":"ㄹ","cabin":"x","checked":"x","category":"liquid"},{"name":"라이터 연료 Lighter fuel","ko":"라이터 연료","en":"Lighter fuel","initial":"ㄹ","cabin":"x","checked":"x","category":"liquid"},{"name":"라이플총 Rifle","ko":"라이플총","en":"Rifle","initial":"ㄹ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"라코르스 스틱 Lacrosse Sticks","ko":"라코르스 스틱","en":"Lacrosse Sticks","initial":"ㄹ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"락스 Crorox","ko":"락스","en":"Crorox","initial":"ㄹ","cabin":"x","checked":"x","category":"liquid"},{"name":"렌치(총길이 10cm 이하) Wrench(10cm or less)","ko":"렌치(총길이 10cm 이하)","en":"Wrench(10cm or less)","initial":"ㄹ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"렌치(총길이 10cm 초과) Wrench(longer than 10cm)","ko":"렌치(총길이 10cm 초과)","en":"Wrench(longer than 10cm)","initial":"ㄹ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"루즈 Lipstick","ko":"루즈","en":"Lipstick","initial":"ㄹ","cabin":"","checked":"","category":"non_liquid"},{"name":"리스테린(구강세정제) Listerine(Mouthwash)","ko":"리스테린(구강세정제)","en":"Listerine(Mouthwash)","initial":"ㄹ","cabin":"","checked":"","category":"liquid"},{"name":"리튬 폴리머 배터리 Lithium polymer battery","ko":"리튬 폴리머 배터리","en":"Lithium polymer battery","initial":"ㄹ","cabin":"","checked":"","category":"non_liquid"},{"name":"린스 Hair Conditioner","ko":"린스","en":"Hair Conditioner","initial":"ㄹ","cabin":"","checked":"","category":"liquid"},{"name":"립글로스 Lip gloss","ko":"립글로스","en":"Lip gloss","initial":"ㄹ","cabin":"","checked":"","category":"liquid"},{"name":"립밤 Lip balm","ko":"립밤","en":"Lip balm","initial":"ㄹ","cabin":"","checked":"","category":"liquid"},{"name":"마가린 Margarine","ko":"마가린","en":"Margarine","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"마스크 팩 Mask pack","ko":"마스크 팩","en":"Mask pack","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"마찰성냥(딱성냥) Strike anywhere match","ko":"마찰성냥(딱성냥)","en":"Strike anywhere match","initial":"ㅁ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"막걸리 Makgeolli","ko":"막걸리","en":"Makgeolli","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"망고 Mango","ko":"망고","en":"Mango","initial":"ㅁ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"망치류 Hammer","ko":"망치류","en":"Hammer","initial":"ㅁ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"매실 엑기스 Japanese apricot extract","ko":"매실 엑기스","en":"Japanese apricot extract","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"맥가이버칼 Swiss army knife","ko":"맥가이버칼","en":"Swiss army knife","initial":"ㅁ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"맥주 Beer","ko":"맥주","en":"Beer","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"먹물 Chinese ink","ko":"먹물","en":"Chinese ink","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"메니큐어 Nail polish","ko":"메니큐어","en":"Nail polish","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"메니큐어리무버 Nail polish remover","ko":"메니큐어리무버","en":"Nail polish remover","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"메틸알콜온도계 Methyl alcohol thermometer","ko":"메틸알콜온도계","en":"Methyl alcohol thermometer","initial":"ㅁ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"면도기 칼 카트리지 Razor cartridge","ko":"면도기 칼 카트리지","en":"Razor cartridge","initial":"ㅁ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"면도칼 Razor blade","ko":"면도칼","en":"Razor blade","initial":"ㅁ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"면도크림(스프레이 타입) Shaving Cream","ko":"면도크림(스프레이 타입)","en":"Shaving Cream","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"멸치액젓 Myeolchi aekjeot","ko":"멸치액젓","en":"Myeolchi aekjeot","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"모방총기 Imitation Firearms","ko":"모방총기","en":"Imitation Firearms","initial":"ㅁ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"모의 총기류 Fake guns","ko":"모의 총기류","en":"Fake guns","initial":"ㅁ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"모의 폭발물 Fake bombs","ko":"모의 폭발물","en":"Fake bombs","initial":"ㅁ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"모종삽 trowel","ko":"모종삽","en":"trowel","initial":"ㅁ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"모형실탄(악세사리류) mock ammunition(for accessory)","ko":"모형실탄(악세사리류)","en":"mock ammunition(for accessory)","initial":"ㅁ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"목검류 Types of bokken","ko":"목검류","en":"Types of bokken","initial":"ㅁ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"목발 Crutch","ko":"목발","en":"Crutch","initial":"ㅁ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"목베개 Neck Pillow","ko":"목베개","en":"Neck Pillow","initial":"ㅁ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"몸에 뿌리는 벌레 기피제 Insect repellent for skin","ko":"몸에 뿌리는 벌레 기피제","en":"Insect repellent for skin","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"무술 장비 Martial arts equipment","ko":"무술 장비","en":"Martial arts equipment","initial":"ㅁ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"무술용 검 Art sword","ko":"무술용 검","en":"Art sword","initial":"ㅁ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"무연화약 Smokeless gunpowder","ko":"무연화약","en":"Smokeless gunpowder","initial":"ㅁ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"무채칼 Daicon knife peeler","ko":"무채칼","en":"Daicon knife peeler","initial":"ㅁ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"물 Water","ko":"물","en":"Water","initial":"ㅁ","cabin":"x","checked":"o","category":"liquid"},{"name":"물엿 Starch syrup","ko":"물엿","en":"Starch syrup","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"물총 Water Gun / Squirt Gun","ko":"물총","en":"Water Gun / Squirt Gun","initial":"ㅁ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"물티슈 Wet tissue","ko":"물티슈","en":"Wet tissue","initial":"ㅁ","cabin":"o","checked":"o","category":"liquid"},{"name":"믹스기 칼날 Mixer blade","ko":"믹스기 칼날","en":"Mixer blade","initial":"ㅁ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"밀크로션 Milk lotion","ko":"밀크로션","en":"Milk lotion","initial":"ㅁ","cabin":"","checked":"","category":"liquid"},{"name":"바나나 Banana","ko":"바나나","en":"Banana","initial":"ㅂ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"바느질용 바늘 Sewinig neddle","ko":"바느질용 바늘","en":"Sewinig neddle","initial":"ㅂ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"바늘 Needle","ko":"바늘","en":"Needle","initial":"ㅂ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"바디로션 Body lotion","ko":"바디로션","en":"Body lotion","initial":"ㅂ","cabin":"","checked":"","category":"liquid"},{"name":"바베큐 숯 Charcoal","ko":"바베큐 숯","en":"Charcoal","initial":"ㅂ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"박스커터칼 Box cutters","ko":"박스커터칼","en":"Box cutters","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"발연 시구공, 발연 골프공 Smoke gold ball","ko":"발연 시구공, 발연 골프공","en":"Smoke gold ball","initial":"ㅂ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"방사능 물질 Radioactive material","ko":"방사능 물질","en":"Radioactive material","initial":"ㅂ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"방아쇠 Trigger","ko":"방아쇠","en":"Trigger","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"방아틀뭉치 Trigger assembly","ko":"방아틀뭉치","en":"Trigger assembly","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"방향제 스프레이 Air freshener spray","ko":"방향제 스프레이","en":"Air freshener spray","initial":"ㅂ","cabin":"","checked":"","category":"liquid"},{"name":"배구공 Volleyball","ko":"배구공","en":"Volleyball","initial":"ㅂ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"배추김치 Baechukimchi","ko":"배추김치","en":"Baechukimchi","initial":"ㅂ","cabin":"x","checked":"o","category":"liquid"},{"name":"백색화약 White gunpowder","ko":"백색화약","en":"White gunpowder","initial":"ㅂ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"버터 Butter","ko":"버터","en":"Butter","initial":"ㅂ","cabin":"","checked":"","category":"liquid"},{"name":"번개탄 Lgnition coal","ko":"번개탄","en":"Lgnition coal","initial":"ㅂ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"베드민턴 라켓 Badminton racket","ko":"베드민턴 라켓","en":"Badminton racket","initial":"ㅂ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"병따개 Bottle opener","ko":"병따개","en":"Bottle opener","initial":"ㅂ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"보습크림 Moisturizing cream","ko":"보습크림","en":"Moisturizing cream","initial":"ㅂ","cabin":"","checked":"","category":"liquid"},{"name":"보조 리튬이온배터리 Potable lithium ion battery","ko":"보조 리튬이온배터리","en":"Potable lithium ion battery","initial":"ㅂ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"보조배터리 Portable Charger","ko":"보조배터리","en":"Portable Charger","initial":"ㅂ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"보트 노 Boat paddles","ko":"보트 노","en":"Boat paddles","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"복숭아 Peach","ko":"복숭아","en":"Peach","initial":"ㅂ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"복제 총기류 Replica guns","ko":"복제 총기류","en":"Replica guns","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"복제 폭발물 Replica bombs","ko":"복제 폭발물","en":"Replica bombs","initial":"ㅂ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"볼링공 Bowling ball","ko":"볼링공","en":"Bowling ball","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"볼베어링총 Ball bearing gun","ko":"볼베어링총","en":"Ball bearing gun","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"볼트건(볼트총) Bolt gun","ko":"볼트건(볼트총)","en":"Bolt gun","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"부메랑 Boomerang","ko":"부메랑","en":"Boomerang","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"부탄가스 Butane gas","ko":"부탄가스","en":"Butane gas","initial":"ㅂ","cabin":"x","checked":"x","category":"liquid"},{"name":"불고기 Bulgogi","ko":"불고기","en":"Bulgogi","initial":"ㅂ","cabin":"","checked":"","category":"non_liquid"},{"name":"불고기 양념 Bulgogi sauce","ko":"불고기 양념","en":"Bulgogi sauce","initial":"ㅂ","cabin":"","checked":"","category":"liquid"},{"name":"불꽃놀이 Fireworks","ko":"불꽃놀이","en":"Fireworks","initial":"ㅂ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"비강스프레이 Nasal spray","ko":"비강스프레이","en":"Nasal spray","initial":"ㅂ","cabin":"","checked":"","category":"liquid"},{"name":"빙과류 Frozen desserts","ko":"빙과류","en":"Frozen desserts","initial":"ㅂ","cabin":"","checked":"","category":"liquid"},{"name":"빙벽 등반용 스틱 Ice climbing stick","ko":"빙벽 등반용 스틱","en":"Ice climbing stick","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"빙상용 스케이트 Ice skates","ko":"빙상용 스케이트","en":"Ice skates","initial":"ㅂ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"빙초산 Glacial acetic acid","ko":"빙초산","en":"Glacial acetic acid","initial":"ㅂ","cabin":"x","checked":"x","category":"liquid"},{"name":"사과 Apple","ko":"사과","en":"Apple","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"사냥칼 Hunting knife","ko":"사냥칼","en":"Hunting knife","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"사이다 Cider","ko":"사이다","en":"Cider","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"산성스프레이 Acid spray","ko":"산성스프레이","en":"Acid spray","initial":"ㅅ","cabin":"x","checked":"o","category":"liquid"},{"name":"산소 스프레이(스포츠 또는 가정용) Oxygen spray (for sport or home)","ko":"산소 스프레이(스포츠 또는 가정용)","en":"Oxygen spray (for sport or home)","initial":"ㅅ","cabin":"x","checked":"o","category":"liquid"},{"name":"산소 스프레이(의료용) Oxygen spray (Medical)","ko":"산소 스프레이(의료용)","en":"Oxygen spray (Medical)","initial":"ㅅ","cabin":"o","checked":"o","category":"liquid"},{"name":"산소 실린더 Oxygen cylinder","ko":"산소 실린더","en":"Oxygen cylinder","initial":"ㅅ","cabin":"o","checked":"o","category":"liquid"},{"name":"산소통 Oxygen tank","ko":"산소통","en":"Oxygen tank","initial":"ㅅ","cabin":"o","checked":"o","category":"liquid"},{"name":"산악용 망치 Climbing hammer","ko":"산악용 망치","en":"Climbing hammer","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"산업용 못총 Rail gun","ko":"산업용 못총","en":"Rail gun","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"산탄총 Shot gun","ko":"산탄총","en":"Shot gun","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"살충제 Pesticide","ko":"살충제","en":"Pesticide","initial":"ㅅ","cabin":"x","checked":"x","category":"liquid"},{"name":"삶은 계란 Boiled egg","ko":"삶은 계란","en":"Boiled egg","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"삽 shovel","ko":"삽","en":"shovel","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"새우액젓 Shrimp aekjeot","ko":"새우액젓","en":"Shrimp aekjeot","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"새총 Catapults","ko":"새총","en":"Catapults","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"샌드위치 Sandwich","ko":"샌드위치","en":"Sandwich","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"생수 Bottled water","ko":"생수","en":"Bottled water","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"샤워젤 Shower gel","ko":"샤워젤","en":"Shower gel","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"샤워코롱 Shower cologne","ko":"샤워코롱","en":"Shower cologne","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"샴푸 Shampoo","ko":"샴푸","en":"Shampoo","initial":"ㅅ","cabin":"x","checked":"o","category":"liquid"},{"name":"석궁 Crossbow","ko":"석궁","en":"Crossbow","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"석유 Petrol","ko":"석유","en":"Petrol","initial":"ㅅ","cabin":"x","checked":"x","category":"liquid"},{"name":"석유버너 Oil burner with fuel","ko":"석유버너","en":"Oil burner with fuel","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"석탄 Coal","ko":"석탄","en":"Coal","initial":"ㅅ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"선크림(썬크림) Sun cream","ko":"선크림(썬크림)","en":"Sun cream","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"설렁탕 Seolleongtang (Ox bone soup)","ko":"설렁탕","en":"Seolleongtang (Ox bone soup)","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"성냥 Match","ko":"성냥","en":"Match","initial":"ㅅ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"세라믹 칼 Ceramic knife","ko":"세라믹 칼","en":"Ceramic knife","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"세안폼 Facial foam","ko":"세안폼","en":"Facial foam","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"셀카봉(셀피봉) Selfie stick","ko":"셀카봉(셀피봉)","en":"Selfie stick","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"소시지 Sausage","ko":"소시지","en":"Sausage","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"소염기 Flash hider","ko":"소염기","en":"Flash hider","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"소염제 스프레이 Antiphlogistic agent spray","ko":"소염제 스프레이","en":"Antiphlogistic agent spray","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"소주 Soju","ko":"소주","en":"Soju","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"소총 Rifle","ko":"소총","en":"Rifle","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"소프트볼 배트 Softball bats","ko":"소프트볼 배트","en":"Softball bats","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"소화기 Fire extinguisher","ko":"소화기","en":"Fire extinguisher","initial":"ㅅ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"손난로 (가연성 연료사용) handwarmers(fuel type)","ko":"손난로 (가연성 연료사용)","en":"handwarmers(fuel type)","initial":"ㅅ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"손도끼 Hatchet","ko":"손도끼","en":"Hatchet","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"손세정제 Handwash","ko":"손세정제","en":"Handwash","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"손톱깎이 Nail clipper","ko":"손톱깎이","en":"Nail clipper","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"손톱정리용 가위 Nail scissors","ko":"손톱정리용 가위","en":"Nail scissors","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"손톱정리용 도구 Tool for nail trimming","ko":"손톱정리용 도구","en":"Tool for nail trimming","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"손톱줄 Nail file","ko":"손톱줄","en":"Nail file","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"송곳 Awl, Gimlets","ko":"송곳","en":"Awl, Gimlets","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"쇄빙도끼 Ice axe","ko":"쇄빙도끼","en":"Ice axe","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"쇠지레 Clowbar","ko":"쇠지레","en":"Clowbar","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"쇼트닝 Shortening","ko":"쇼트닝","en":"Shortening","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"수갑 Handcuffs for criminals","ko":"수갑","en":"Handcuffs for criminals","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"수동식금속면도기 Safety razor","ko":"수동식금속면도기","en":"Safety razor","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"수류탄 Grenade","ko":"수류탄","en":"Grenade","initial":"ㅅ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"수성페인트 Water paint","ko":"수성페인트","en":"Water paint","initial":"ㅅ","cabin":"x","checked":"o","category":"liquid"},{"name":"수은 Mercury","ko":"수은","en":"Mercury","initial":"ㅅ","cabin":"x","checked":"x","category":"liquid"},{"name":"수중 고휘도 랜턴 Underwater Lantern (high luminance type)","ko":"수중 고휘도 랜턴","en":"Underwater Lantern (high luminance type)","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"수지침 Sujichim","ko":"수지침","en":"Sujichim","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"숟가락 Spoon","ko":"숟가락","en":"Spoon","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"술 Liquor","ko":"술","en":"Liquor","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"스케이트 날 Skating blade","ko":"스케이트 날","en":"Skating blade","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"스케이트보드 Skateboard","ko":"스케이트보드","en":"Skateboard","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"스퀴시 라켓 Squash racket","ko":"스퀴시 라켓","en":"Squash racket","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"스크루드라이버(날길이 6cm 이하) Screwdriver with a blade of 6cm or less","ko":"스크루드라이버(날길이 6cm 이하)","en":"Screwdriver with a blade of 6cm or less","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"스크루드라이버(날길이 6cm 초과) Screwdriver with a blade longer than 6cm","ko":"스크루드라이버(날길이 6cm 초과)","en":"Screwdriver with a blade longer than 6cm","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"스킨로션 Skin lotion","ko":"스킨로션","en":"Skin lotion","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"스파클러 Sparklers","ko":"스파클러","en":"Sparklers","initial":"ㅅ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"스패너(총길이 10cm 이하) Spanner(10cm or less)","ko":"스패너(총길이 10cm 이하)","en":"Spanner(10cm or less)","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"스패너(총길이 10cm 초과) Spanner(longer than 10cm)","ko":"스패너(총길이 10cm 초과)","en":"Spanner(longer than 10cm)","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"스포츠공 Sport ball","ko":"스포츠공","en":"Sport ball","initial":"ㅅ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"스프레드류 Spreads","ko":"스프레드류","en":"Spreads","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"스프레이페인트 Spray pqaint","ko":"스프레이페인트","en":"Spray pqaint","initial":"ㅅ","cabin":"x","checked":"x","category":"liquid"},{"name":"습식배터리(납축전지) Wet battery","ko":"습식배터리(납축전지)","en":"Wet battery","initial":"ㅅ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"시럽 Syrup","ko":"시럽","en":"Syrup","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"식용유 Cooking oil","ko":"식용유","en":"Cooking oil","initial":"ㅅ","cabin":"","checked":"","category":"liquid"},{"name":"식칼(부엌칼) Kitchen Knife","ko":"식칼(부엌칼)","en":"Kitchen Knife","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"신호탄 Signal flare","ko":"신호탄","en":"Signal flare","initial":"ㅅ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"신호탄용 총 Flare gun","ko":"신호탄용 총","en":"Flare gun","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"실리콘 Sillicon","ko":"실리콘","en":"Sillicon","initial":"ㅅ","cabin":"x","checked":"o","category":"liquid"},{"name":"실탄 Ammunition","ko":"실탄","en":"Ammunition","initial":"ㅅ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"쌈장 Ssamjang","ko":"쌈장","en":"Ssamjang","initial":"ㅆ","cabin":"","checked":"","category":"liquid"},{"name":"쌍절곤 Numchucks","ko":"쌍절곤","en":"Numchucks","initial":"ㅆ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"썬탠로션 Tanning lotion","ko":"썬탠로션","en":"Tanning lotion","initial":"ㅆ","cabin":"","checked":"","category":"liquid"},{"name":"아동용 킥보드(씽씽카) Micro kickboard","ko":"아동용 킥보드(씽씽카)","en":"Micro kickboard","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"아령(덤벨) Dumbbell","ko":"아령(덤벨)","en":"Dumbbell","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"아이스크림 Ice cream","ko":"아이스크림","en":"Ice cream","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"안약 Eye drops","ko":"안약","en":"Eye drops","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"안전면도기 Safety razor","ko":"안전면도기","en":"Safety razor","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"안전벨트자르는칼(안전벨트커터) Seat belt cutter","ko":"안전벨트자르는칼(안전벨트커터)","en":"Seat belt cutter","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"안전성냥 Safety match","ko":"안전성냥","en":"Safety match","initial":"ㅇ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"알약 형태의 비타민 Vitamin pills","ko":"알약 형태의 비타민","en":"Vitamin pills","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"알약 형태의 의약품 Medical phills","ko":"알약 형태의 의약품","en":"Medical phills","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"알카라인 배터리(건전지) Dry alkaline battery","ko":"알카라인 배터리(건전지)","en":"Dry alkaline battery","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"알콜음료 (24도 이하) Alcoholic beverages (not more than 24% alcohol by volume)","ko":"알콜음료 (24도 이하)","en":"Alcoholic beverages (not more than 24% alcohol by volume)","initial":"ㅇ","cabin":"o","checked":"o","category":"liquid"},{"name":"알콜음료 (24도 초과 ~ 70도 이하) Alcoholic beverages (more than 24% but not more than 70% alcohol by volume)","ko":"알콜음료 (24도 초과 ~ 70도 이하)","en":"Alcoholic beverages (more than 24% but not more than 70% alcohol by volume)","initial":"ㅇ","cabin":"o","checked":"o","category":"liquid"},{"name":"알콜음료 (70도 초과) Alcoholic beverages(more than 70% alcohol by volume)","ko":"알콜음료 (70도 초과)","en":"Alcoholic beverages(more than 70% alcohol by volume)","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"압축공기총 Aquapulse gun","ko":"압축공기총","en":"Aquapulse gun","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"압축산소 Compressed oxygen","ko":"압축산소","en":"Compressed oxygen","initial":"ㅇ","cabin":"o","checked":"o","category":"liquid"},{"name":"애플 맥북프로 Apple MacBook Pro","ko":"애플 맥북프로","en":"Apple MacBook Pro","initial":"ㅇ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"액기스 Extract","ko":"액기스","en":"Extract","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"액상 감기약 Cold liquid medicine","ko":"액상 감기약","en":"Cold liquid medicine","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"액상 아이라이너 Liquid eyeliner","ko":"액상 아이라이너","en":"Liquid eyeliner","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"액상 위장약 Stomach liquid medicine","ko":"액상 위장약","en":"Stomach liquid medicine","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"액상 초콜릿 Liquid chocolate","ko":"액상 초콜릿","en":"Liquid chocolate","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"액상파운데이션 Liquid foundation","ko":"액상파운데이션","en":"Liquid foundation","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"액젓류 Aekjeots","ko":"액젓류","en":"Aekjeots","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"액체 마스카라 Liquid mascara","ko":"액체 마스카라","en":"Liquid mascara","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"액체비누 Liquid soap","ko":"액체비누","en":"Liquid soap","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"액체절임 고기류 Meats for liquid salt","ko":"액체절임 고기류","en":"Meats for liquid salt","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"야경봉 Night stick","ko":"야경봉","en":"Night stick","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"야구 배트 Baseball bats","ko":"야구 배트","en":"Baseball bats","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"야구공 Baseball ball","ko":"야구공","en":"Baseball ball","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"야채주스 Vegetable juice","ko":"야채주스","en":"Vegetable juice","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"약용크림 Medicated cream","ko":"약용크림","en":"Medicated cream","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"양궁 Archery","ko":"양궁","en":"Archery","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"얼음류 Ices","ko":"얼음류","en":"Ices","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"얼음송곳 Ice pick","ko":"얼음송곳","en":"Ice pick","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"얼음조각칼 Ice carving knife","ko":"얼음조각칼","en":"Ice carving knife","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"에탄올 Ethanol","ko":"에탄올","en":"Ethanol","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"에탄올 손소독제 Ethanol Hand Sanitizer","ko":"에탄올 손소독제","en":"Ethanol Hand Sanitizer","initial":"ㅇ","cabin":"o","checked":"o","category":"liquid"},{"name":"에프킬라 Pesticide spray","ko":"에프킬라","en":"Pesticide spray","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"엔진오일, 윤활유 Engine Oil","ko":"엔진오일, 윤활유","en":"Engine Oil","initial":"ㅇ","cabin":"","checked":"x","category":"liquid"},{"name":"여분 리튬메탈배터리(리튬 함량 2g 이하) Spare lithium metal battery(not more than 2g of lithium per battery)","ko":"여분 리튬메탈배터리(리튬 함량 2g 이하)","en":"Spare lithium metal battery(not more than 2g of lithium per battery)","initial":"ㅇ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"여분(교체용) 리튬이온배터리(100Wh 이하) Spare lithium ion battery(not more than 100Wh)","ko":"여분(교체용) 리튬이온배터리(100Wh 이하)","en":"Spare lithium ion battery(not more than 100Wh)","initial":"ㅇ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"여분(교체용) 리튬이온배터리(100Wh~160Wh) Spare lithium ion battery(100Wh~160Wh)","ko":"여분(교체용) 리튬이온배터리(100Wh~160Wh)","en":"Spare lithium ion battery(100Wh~160Wh)","initial":"ㅇ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"연고 Ointment","ko":"연고","en":"Ointment","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"연료없는 라이터 No fuel lighter","ko":"연료없는 라이터","en":"No fuel lighter","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"연막탄 Smoke grenade","ko":"연막탄","en":"Smoke grenade","initial":"ㅇ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"연발권총 Roscoe","ko":"연발권총","en":"Roscoe","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"연지탄(납탄) Air Gun Pellet","ko":"연지탄(납탄)","en":"Air Gun Pellet","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"열무김치 Young radish kimchi","ko":"열무김치","en":"Young radish kimchi","initial":"ㅇ","cabin":"x","checked":"o","category":"liquid"},{"name":"염색약 Hairdye","ko":"염색약","en":"Hairdye","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"염소 Chlorine","ko":"염소","en":"Chlorine","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"엽총 Shot gun","ko":"엽총","en":"Shot gun","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"올리브유 Olive oil","ko":"올리브유","en":"Olive oil","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"옷핀 Safety pin","ko":"옷핀","en":"Safety pin","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"와인(술) Wine","ko":"와인(술)","en":"Wine","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"와인오프너용 칼 (6cm 이하) Built-in Knife for Wine Opener (Shorter than 6cm)","ko":"와인오프너용 칼 (6cm 이하)","en":"Built-in Knife for Wine Opener (Shorter than 6cm)","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"와인용코르크따개 Wine corkscrew","ko":"와인용코르크따개","en":"Wine corkscrew","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"외과용 메스 Scalpels","ko":"외과용 메스","en":"Scalpels","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"외용연고 Skin ointment","ko":"외용연고","en":"Skin ointment","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"요구르트 Yogurt","ko":"요구르트","en":"Yogurt","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"요리 핀셋 Plating tweezers","ko":"요리 핀셋","en":"Plating tweezers","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"우유(액상 우유) Liquid Milk","ko":"우유(액상 우유)","en":"Liquid Milk","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"위스키 Whisky","ko":"위스키","en":"Whisky","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"유산균음료 Yogurt beverage","ko":"유산균음료","en":"Yogurt beverage","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"유성페인트 Oil paint","ko":"유성페인트","en":"Oil paint","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"육포 Beef jerky","ko":"육포","en":"Beef jerky","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"음료수 Drinking Liquids","ko":"음료수","en":"Drinking Liquids","initial":"ㅇ","cabin":"x","checked":"o","category":"liquid"},{"name":"의료용 산소통 Medical oxygen cylinder","ko":"의료용 산소통","en":"Medical oxygen cylinder","initial":"ㅇ","cabin":"o","checked":"o","category":"liquid"},{"name":"의료용 소독 알코올 Medical uses for rubbing alcohol","ko":"의료용 소독 알코올","en":"Medical uses for rubbing alcohol","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"의료용 소형 수은 온도계 Medical mercury-thermometer","ko":"의료용 소형 수은 온도계","en":"Medical mercury-thermometer","initial":"ㅇ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"의료용 식염수 Saline for medical use","ko":"의료용 식염수","en":"Saline for medical use","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"의료용 여분 리튬메탈배터리(리튬 함량 2g 초과~8g 이하) Spare lithium metal battery for medical electronic devices(exceeding 2g but not exceeing 8g of lithium per battery)","ko":"의료용 여분 리튬메탈배터리(리튬 함량 2g 초과~8g 이하)","en":"Spare lithium metal battery for medical electronic devices(exceeding 2g but not exceeing 8g of lithium per battery)","initial":"ㅇ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"의료용 전자장비에 장착된 리튬메탈배터리(리튬함량 8g 이하) Medical electronic devices containing lithium metal(not more than 8g of lithium per battery)","ko":"의료용 전자장비에 장착된 리튬메탈배터리(리튬함량 8g 이하)","en":"Medical electronic devices containing lithium metal(not more than 8g of lithium per battery)","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"이유식 Baby food","ko":"이유식","en":"Baby food","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"인라인 스케이트 Inline skates","ko":"인라인 스케이트","en":"Inline skates","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"인화성 광택도료 Flammable luminous paint","ko":"인화성 광택도료","en":"Flammable luminous paint","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"인화성 다리미풀 스프레이 Flammable starch spray","ko":"인화성 다리미풀 스프레이","en":"Flammable starch spray","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"인화성 살충제 Flammable Pesticide","ko":"인화성 살충제","en":"Flammable Pesticide","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"인화성가스 flammable gas","ko":"인화성가스","en":"flammable gas","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"인화성액체 flammable liquid","ko":"인화성액체","en":"flammable liquid","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"인화성페인트 Flammable paint","ko":"인화성페인트","en":"Flammable paint","initial":"ㅇ","cabin":"x","checked":"x","category":"liquid"},{"name":"일반용 여분 리튬메탈배터리(리튬 함량 2g 초과) Spare lithium metal battery for general electronic devices(more than 2g of lithium per battery)","ko":"일반용 여분 리튬메탈배터리(리튬 함량 2g 초과)","en":"Spare lithium metal battery for general electronic devices(more than 2g of lithium per battery)","initial":"ㅇ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"일반용 전자장비에 장착된 리튬메탈배터리(리튬 함량 2g 초과) Electronic devices containing lithium metal (more than 2g of lithium per battery)","ko":"일반용 전자장비에 장착된 리튬메탈배터리(리튬 함량 2g 초과)","en":"Electronic devices containing lithium metal (more than 2g of lithium per battery)","initial":"ㅇ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"일회용 라이터 Disposable Lighter","ko":"일회용 라이터","en":"Disposable Lighter","initial":"ㅇ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"일회용 면도기 Disposable razor","ko":"일회용 면도기","en":"Disposable razor","initial":"ㅇ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"잉크(물감)류(만년필잉크, 타투잉크 등) Pen ink and paint products","ko":"잉크(물감)류(만년필잉크, 타투잉크 등)","en":"Pen ink and paint products","initial":"ㅇ","cabin":"","checked":"","category":"liquid"},{"name":"자두 Plum","ko":"자두","en":"Plum","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"자전거용 에어백 헬멧 Airbag bike helmet","ko":"자전거용 에어백 헬멧","en":"Airbag bike helmet","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"작살 Harpoon","ko":"작살","en":"Harpoon","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"작살총 Speargun","ko":"작살총","en":"Speargun","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"장난감 야구 배트 Toy baseball bat","ko":"장난감 야구 배트","en":"Toy baseball bat","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"장난감 총 Toy gun","ko":"장난감 총","en":"Toy gun","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"장난감 총(스폰지 총알) Toy guns(Sponge bullets)","ko":"장난감 총(스폰지 총알)","en":"Toy guns(Sponge bullets)","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"장도리 Claw hammer","ko":"장도리","en":"Claw hammer","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"장아찌 Pickled vegetables","ko":"장아찌","en":"Pickled vegetables","initial":"ㅈ","cabin":"","checked":"","category":"liquid"},{"name":"장전손잡이 Arming handle","ko":"장전손잡이","en":"Arming handle","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"장조림 통조림 Canned meat with sauce","ko":"장조림 통조림","en":"Canned meat with sauce","initial":"ㅈ","cabin":"","checked":"","category":"liquid"},{"name":"재봉바늘 Sewing machine needle","ko":"재봉바늘","en":"Sewing machine needle","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"잭나이프 Jackknife","ko":"잭나이프","en":"Jackknife","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"전기고데기 Electric hair curling iron","ko":"전기고데기","en":"Electric hair curling iron","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"전기라이터(플라스마형) Plazma Lighters","ko":"전기라이터(플라스마형)","en":"Plazma Lighters","initial":"ㅈ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"전기면도기 Electric razor","ko":"전기면도기","en":"Electric razor","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"전기모기채 Electric mosquito killer","ko":"전기모기채","en":"Electric mosquito killer","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"전기충격기 Stun gun","ko":"전기충격기","en":"Stun gun","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"전기파리채 electric flyswatter","ko":"전기파리채","en":"electric flyswatter","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"전동 킥보드 Electric kickboard","ko":"전동 킥보드","en":"Electric kickboard","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"전동공구류(전동드릴, 전동드라이버,전동톱 등) Power tools(Electric drill, screwdriver, saw etc.)","ko":"전동공구류(전동드릴, 전동드라이버,전동톱 등)","en":"Power tools(Electric drill, screwdriver, saw etc.)","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"전자담배 Electronic cigarette","ko":"전자담배","en":"Electronic cigarette","initial":"ㅈ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"전자장비에 장착된 리튬메탈배터리(리튬 함량 2g 이하) Electronic devices containing lithium metal (not more than 2g of lithium per battery)","ko":"전자장비에 장착된 리튬메탈배터리(리튬 함량 2g 이하)","en":"Electronic devices containing lithium metal (not more than 2g of lithium per battery)","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"전자장비에 장착된 리튬이온배터리(100Wh 이하) Electronic devices containing lithium ion(not more than 100Wh)","ko":"전자장비에 장착된 리튬이온배터리(100Wh 이하)","en":"Electronic devices containing lithium ion(not more than 100Wh)","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"전자장비에 장착된 리튬이온배터리(100Wh초과~160Wh이하) Electronic devices containing lithium ion(100Wh~160Wh)","ko":"전자장비에 장착된 리튬이온배터리(100Wh초과~160Wh이하)","en":"Electronic devices containing lithium ion(100Wh~160Wh)","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"전자장비에 장착된 리튬이온배터리(160Wh 초과) Electronic devices containing lithium ion(more than 160Wh)","ko":"전자장비에 장착된 리튬이온배터리(160Wh 초과)","en":"Electronic devices containing lithium ion(more than 160Wh)","initial":"ㅈ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"전자충격기 등의 충격 장치 Shocking devices such as Stun Gun","ko":"전자충격기 등의 충격 장치","en":"Shocking devices such as Stun Gun","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"전정가위 Pruner","ko":"전정가위","en":"Pruner","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"접이식 칼 Foldable knife","ko":"접이식 칼","en":"Foldable knife","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"접착제 Glue","ko":"접착제","en":"Glue","initial":"ㅈ","cabin":"","checked":"","category":"liquid"},{"name":"젓가락 Chopsticks","ko":"젓가락","en":"Chopsticks","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"젓갈류 Changnanjeot","ko":"젓갈류","en":"Changnanjeot","initial":"ㅈ","cabin":"o","checked":"o","category":"liquid"},{"name":"정(정길이 6cm 이하) Burin with a blade of 6cm or less","ko":"정(정길이 6cm 이하)","en":"Burin with a blade of 6cm or less","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"정(정길이 6cm 초과) Burin with a blade longer than 6cm","ko":"정(정길이 6cm 초과)","en":"Burin with a blade longer than 6cm","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"제도용 콤파스 Drawing compass","ko":"제도용 콤파스","en":"Drawing compass","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"제초제 Herbcide","ko":"제초제","en":"Herbcide","initial":"ㅈ","cabin":"x","checked":"x","category":"liquid"},{"name":"조각칼 Carving knife","ko":"조각칼","en":"Carving knife","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"조명탄 Light flare","ko":"조명탄","en":"Light flare","initial":"ㅈ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"조정간 Selector lever","ko":"조정간","en":"Selector lever","initial":"ㅈ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"조준경 Telescopic sighting devices","ko":"조준경","en":"Telescopic sighting devices","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"족집게 Tweezers","ko":"족집게","en":"Tweezers","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"주사바늘 Injection syringe","ko":"주사바늘","en":"Injection syringe","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"죽 Porridge","ko":"죽","en":"Porridge","initial":"ㅈ","cabin":"","checked":"","category":"liquid"},{"name":"쥐약 Raticide","ko":"쥐약","en":"Raticide","initial":"ㅈ","cabin":"x","checked":"x","category":"liquid"},{"name":"지뢰 Landmine","ko":"지뢰","en":"Landmine","initial":"ㅈ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"지팡이 Walking stick","ko":"지팡이","en":"Walking stick","initial":"ㅈ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"지포 라이터 Zippo lighter","ko":"지포 라이터","en":"Zippo lighter","initial":"ㅈ","cabin":"o","checked":"x","category":"non_liquid"},{"name":"질산암모늄 비료 ammonium nitrate fertilizer","ko":"질산암모늄 비료","en":"ammonium nitrate fertilizer","initial":"ㅈ","cabin":"","checked":"x","category":"non_liquid"},{"name":"참치 통조림(참치캔) Canned tuna","ko":"참치 통조림(참치캔)","en":"Canned tuna","initial":"ㅊ","cabin":"","checked":"","category":"liquid"},{"name":"참치액젓 Tuna aekjeot","ko":"참치액젓","en":"Tuna aekjeot","initial":"ㅊ","cabin":"","checked":"","category":"liquid"},{"name":"창 Spear","ko":"창","en":"Spear","initial":"ㅊ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"천연살충제 Natural Pesticide","ko":"천연살충제","en":"Natural Pesticide","initial":"ㅊ","cabin":"o","checked":"o","category":"liquid"},{"name":"철권(너클) Iron fist weapon (Knuckle)","ko":"철권(너클)","en":"Iron fist weapon (Knuckle)","initial":"ㅊ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"청주 Cheongju","ko":"청주","en":"Cheongju","initial":"ㅊ","cabin":"","checked":"","category":"liquid"},{"name":"초코크림 Chocolate cream","ko":"초코크림","en":"Chocolate cream","initial":"ㅊ","cabin":"","checked":"","category":"liquid"},{"name":"총기모양 라이터 Gun shaped lighter","ko":"총기모양 라이터","en":"Gun shaped lighter","initial":"ㅊ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"총기의 구성부품 Part of gun","ko":"총기의 구성부품","en":"Part of gun","initial":"ㅊ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"총알 Bullet","ko":"총알","en":"Bullet","initial":"ㅊ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"총열 Barrel","ko":"총열","en":"Barrel","initial":"ㅊ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"총열덮개 Handguard","ko":"총열덮개","en":"Handguard","initial":"ㅊ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"최루가스 tear gas","ko":"최루가스","en":"tear gas","initial":"ㅊ","cabin":"x","checked":"o","category":"liquid"},{"name":"축구공 Soccer ball, Football","ko":"축구공","en":"Soccer ball, Football","initial":"ㅊ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"출발 신호용 총 Starter pistole","ko":"출발 신호용 총","en":"Starter pistole","initial":"ㅊ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"치약 Toothpaste","ko":"치약","en":"Toothpaste","initial":"ㅊ","cabin":"x","checked":"o","category":"liquid"},{"name":"카누 노 Canoe paddles","ko":"카누 노","en":"Canoe paddles","initial":"ㅋ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"카약 노 Kayak paddles","ko":"카약 노","en":"Kayak paddles","initial":"ㅋ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"칼 Knife","ko":"칼","en":"Knife","initial":"ㅋ","cabin":"","checked":"","category":"non_liquid"},{"name":"칼이 든 지팡이 Swordcane","ko":"칼이 든 지팡이","en":"Swordcane","initial":"ㅋ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"커터칼날 Cutter blade","ko":"커터칼날","en":"Cutter blade","initial":"ㅋ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"커피(분말커피) Coffee(powder type)","ko":"커피(분말커피)","en":"Coffee(powder type)","initial":"ㅋ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"커피(액상커피) Coffee(liquid type)","ko":"커피(액상커피)","en":"Coffee(liquid type)","initial":"ㅋ","cabin":"","checked":"","category":"liquid"},{"name":"컵라면 Cup ramen(Cup noodles)","ko":"컵라면","en":"Cup ramen(Cup noodles)","initial":"ㅋ","cabin":"","checked":"","category":"non_liquid"},{"name":"케이블충전기(보조배터리 제외) Charger cable(except power banks)","ko":"케이블충전기(보조배터리 제외)","en":"Charger cable(except power banks)","initial":"ㅋ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"코바늘 Crochet book","ko":"코바늘","en":"Crochet book","initial":"ㅋ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"콘텍트렌즈용액 Contact lens solution","ko":"콘텍트렌즈용액","en":"Contact lens solution","initial":"ㅋ","cabin":"","checked":"","category":"liquid"},{"name":"콜라 Cola","ko":"콜라","en":"Cola","initial":"ㅋ","cabin":"","checked":"","category":"liquid"},{"name":"쿠보탄 Kubotan","ko":"쿠보탄","en":"Kubotan","initial":"ㅋ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"크리켓 배트 Cricket bats","ko":"크리켓 배트","en":"Cricket bats","initial":"ㅋ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"크림 치즈 Cheese(Creamy)","ko":"크림 치즈","en":"Cheese(Creamy)","initial":"ㅋ","cabin":"","checked":"","category":"liquid"},{"name":"클렌징 로션 Cleansing lotion","ko":"클렌징 로션","en":"Cleansing lotion","initial":"ㅋ","cabin":"","checked":"","category":"liquid"},{"name":"클렌징 오일 Cleansing oil","ko":"클렌징 오일","en":"Cleansing oil","initial":"ㅋ","cabin":"","checked":"","category":"liquid"},{"name":"클렌징 크림 Cleansing cream","ko":"클렌징 크림","en":"Cleansing cream","initial":"ㅋ","cabin":"","checked":"","category":"liquid"},{"name":"클렌징 티슈 Cleansing tissue","ko":"클렌징 티슈","en":"Cleansing tissue","initial":"ㅋ","cabin":"o","checked":"o","category":"liquid"},{"name":"킥보드 Kickboard","ko":"킥보드","en":"Kickboard","initial":"ㅋ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"타정총 Rail gun","ko":"타정총","en":"Rail gun","initial":"ㅌ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"탁구 라켓 Table-tennis racket","ko":"탁구 라켓","en":"Table-tennis racket","initial":"ㅌ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"탄두 warheads","ko":"탄두","en":"warheads","initial":"ㅌ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"탄창 Magazine","ko":"탄창","en":"Magazine","initial":"ㅌ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"탄피 bullet casings","ko":"탄피","en":"bullet casings","initial":"ㅌ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"탈지유 Skim milk","ko":"탈지유","en":"Skim milk","initial":"ㅌ","cabin":"","checked":"","category":"liquid"},{"name":"테니스 라켓 Tennis racket","ko":"테니스 라켓","en":"Tennis racket","initial":"ㅌ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"테러빈유 Turpentine","ko":"테러빈유","en":"Turpentine","initial":"ㅌ","cabin":"x","checked":"x","category":"liquid"},{"name":"테이저건 Taiser gun","ko":"테이저건","en":"Taiser gun","initial":"ㅌ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"텍티컬 펜 Tactical pen","ko":"텍티컬 펜","en":"Tactical pen","initial":"ㅌ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"텐트못 (6cm 초과) Tent peg (longer than 6cm)","ko":"텐트못 (6cm 초과)","en":"Tent peg (longer than 6cm)","initial":"ㅌ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"텐트못(6cm 이하) Tent peg (6cm or less)","ko":"텐트못(6cm 이하)","en":"Tent peg (6cm or less)","initial":"ㅌ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"텐트폴 Tent poles","ko":"텐트폴","en":"Tent poles","initial":"ㅌ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"토마토 Tomato","ko":"토마토","en":"Tomato","initial":"ㅌ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"토치 torch","ko":"토치","en":"torch","initial":"ㅌ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"토치라이터 (버너라이터) Torch Lighter (Stove Lighter)","ko":"토치라이터 (버너라이터)","en":"Torch Lighter (Stove Lighter)","initial":"ㅌ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"톱류 All saws","ko":"톱류","en":"All saws","initial":"ㅌ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"통조림 Canned food","ko":"통조림","en":"Canned food","initial":"ㅌ","cabin":"","checked":"","category":"liquid"},{"name":"투석기 Catapult","ko":"투석기","en":"Catapult","initial":"ㅌ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"특별 식이처방음식 Specific diet prescription food","ko":"특별 식이처방음식","en":"Specific diet prescription food","initial":"ㅌ","cabin":"","checked":"","category":"non_liquid"},{"name":"틴트 Tint","ko":"틴트","en":"Tint","initial":"ㅌ","cabin":"","checked":"","category":"liquid"},{"name":"파김치 Green onion kimchi","ko":"파김치","en":"Green onion kimchi","initial":"ㅍ","cabin":"x","checked":"o","category":"liquid"},{"name":"파이어스틱(Fire Starter Stick) Fire Starter Stick","ko":"파이어스틱(Fire Starter Stick)","en":"Fire Starter Stick","initial":"ㅍ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"파채칼 slicers","ko":"파채칼","en":"slicers","initial":"ㅍ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"페인트 신나 Paint thinner","ko":"페인트 신나","en":"Paint thinner","initial":"ㅍ","cabin":"x","checked":"x","category":"liquid"},{"name":"펜싱용 검 Saber","ko":"펜싱용 검","en":"Saber","initial":"ㅍ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"펜치, 랜툴류(총길이 10cm 이하) Plier, UTP tool(10cm or less)","ko":"펜치, 랜툴류(총길이 10cm 이하)","en":"Plier, UTP tool(10cm or less)","initial":"ㅍ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"펜치, 랜툴류(총길이 10cm 초과) Plier, UTP tool(longer than 10cm)","ko":"펜치, 랜툴류(총길이 10cm 초과)","en":"Plier, UTP tool(longer than 10cm)","initial":"ㅍ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"포장제거 랩칼","ko":"포장제거 랩칼","en":"-","initial":"ㅍ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"포크 Fork","ko":"포크","en":"Fork","initial":"ㅍ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"폭발장치 Explosive device","ko":"폭발장치","en":"Explosive device","initial":"ㅍ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"폭죽 Firecracker","ko":"폭죽","en":"Firecracker","initial":"ㅍ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"폼클렌징 Cleansing foam","ko":"폼클렌징","en":"Cleansing foam","initial":"ㅍ","cabin":"","checked":"","category":"liquid"},{"name":"표백제 Bleaching power","ko":"표백제","en":"Bleaching power","initial":"ㅍ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"표창 Throwing stars","ko":"표창","en":"Throwing stars","initial":"ㅍ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"풍선 Ballon","ko":"풍선","en":"Ballon","initial":"ㅍ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"프라이어(총길이 10cm 이하) Plier(10cm or less)","ko":"프라이어(총길이 10cm 이하)","en":"Plier(10cm or less)","initial":"ㅍ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"프라이어(총길이 10cm 초과) Plier(longer than 10cm)","ko":"프라이어(총길이 10cm 초과)","en":"Plier(longer than 10cm)","initial":"ㅍ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"프로판가스 Propane gas","ko":"프로판가스","en":"Propane gas","initial":"ㅍ","cabin":"x","checked":"x","category":"liquid"},{"name":"플라스틱 장난감 야구 배트 Toy kids plastic baseball bat","ko":"플라스틱 장난감 야구 배트","en":"Toy kids plastic baseball bat","initial":"ㅍ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"플라스틱 폭발물 Plastic explosives","ko":"플라스틱 폭발물","en":"Plastic explosives","initial":"ㅍ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"핑킹가위 pinking shears","ko":"핑킹가위","en":"pinking shears","initial":"ㅍ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"하수구 청소제제 Drain cleaner","ko":"하수구 청소제제","en":"Drain cleaner","initial":"ㅎ","cabin":"x","checked":"x","category":"liquid"},{"name":"하키 스틱 Hockey Sticks","ko":"하키 스틱","en":"Hockey Sticks","initial":"ㅎ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"한라봉 Hallabong","ko":"한라봉","en":"Hallabong","initial":"ㅎ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"한방술 Asian liquor","ko":"한방술","en":"Asian liquor","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"한방용 침류 Acupuncture needle","ko":"한방용 침류","en":"Acupuncture needle","initial":"ㅎ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"한약 Herbal medicines(liquid)","ko":"한약","en":"Herbal medicines(liquid)","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"한약봉지자르는칼(한약파우치커터) Chinese medicine cutting knife","ko":"한약봉지자르는칼(한약파우치커터)","en":"Chinese medicine cutting knife","initial":"ㅎ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"해열파스 Patch for fever","ko":"해열파스","en":"Patch for fever","initial":"ㅎ","cabin":"","checked":"","category":"non_liquid"},{"name":"햄버거 Hamburger","ko":"햄버거","en":"Hamburger","initial":"ㅎ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"햇반 Hetbahn(Instant rice)","ko":"햇반","en":"Hetbahn(Instant rice)","initial":"ㅎ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"향수 Perfume","ko":"향수","en":"Perfume","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"헤드 없는 골프채 golf club shaft","ko":"헤드 없는 골프채","en":"golf club shaft","initial":"ㅎ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"헤어 트리트먼트 Hair treatment","ko":"헤어 트리트먼트","en":"Hair treatment","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"헤어무스 Hair mousse","ko":"헤어무스","en":"Hair mousse","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"헤어스프레이, 쿨링스프레이 Hair spray, Cooling spray","ko":"헤어스프레이, 쿨링스프레이","en":"Hair spray, Cooling spray","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"헤어오일 Hair oil","ko":"헤어오일","en":"Hair oil","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"헤어왁스 Hair wax","ko":"헤어왁스","en":"Hair wax","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"헤어젤 Hair gel","ko":"헤어젤","en":"Hair gel","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"헥사메딘 가글액 Hexamedine gargle","ko":"헥사메딘 가글액","en":"Hexamedine gargle","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"혈액 Blood","ko":"혈액","en":"Blood","initial":"ㅎ","cabin":"o","checked":"o","category":"liquid"},{"name":"혈액관련 약제 Medicine of blood","ko":"혈액관련 약제","en":"Medicine of blood","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"호버보드 Hoverboard","ko":"호버보드","en":"Hoverboard","initial":"ㅎ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"호신용 스프레이 Self-defense spray","ko":"호신용 스프레이","en":"Self-defense spray","initial":"ㅎ","cabin":"x","checked":"o","category":"liquid"},{"name":"홍삼 농축액 Red ginseng extract","ko":"홍삼 농축액","en":"Red ginseng extract","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"홍차(액상 홍차) Black tea(liquid type)","ko":"홍차(액상 홍차)","en":"Black tea(liquid type)","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"화살 Arrow","ko":"화살","en":"Arrow","initial":"ㅎ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"화약 Gunpowder","ko":"화약","en":"Gunpowder","initial":"ㅎ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"화염탄 Fire ball","ko":"화염탄","en":"Fire ball","initial":"ㅎ","cabin":"x","checked":"x","category":"non_liquid"},{"name":"화장수 Skin","ko":"화장수","en":"Skin","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"화장품 Cosmetics","ko":"화장품","en":"Cosmetics","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"화학물질을 담은 용기(분사기 등) containers with chemicals(spray gun)","ko":"화학물질을 담은 용기(분사기 등)","en":"containers with chemicals(spray gun)","initial":"ㅎ","cabin":"x","checked":"o","category":"liquid"},{"name":"활 Bow","ko":"활","en":"Bow","initial":"ㅎ","cabin":"x","checked":"o","category":"non_liquid"},{"name":"후르츠칵테일 통조림 Canned fruit cocktail","ko":"후르츠칵테일 통조림","en":"Canned fruit cocktail","initial":"ㅎ","cabin":"","checked":"","category":"liquid"},{"name":"후추 스프레이 Pepper spray","ko":"후추 스프레이","en":"Pepper spray","initial":"ㅎ","cabin":"x","checked":"o","category":"liquid"},{"name":"휘발유 Gasoline","ko":"휘발유","en":"Gasoline","initial":"ㅎ","cabin":"x","checked":"x","category":"liquid"},{"name":"히팅건(열풍건) Heating Guns","ko":"히팅건(열풍건)","en":"Heating Guns","initial":"ㅎ","cabin":"o","checked":"o","category":"non_liquid"},{"name":"BB총 BB Gun","ko":"BB총","en":"BB Gun","initial":"ETC","cabin":"x","checked":"o","category":"non_liquid"},{"name":"CO2 카트리지 CO2 cartridge","ko":"CO2 카트리지","en":"CO2 cartridge","initial":"ETC","cabin":"o","checked":"o","category":"liquid"},{"name":"LP 가스 LPG","ko":"LP 가스","en":"LPG","initial":"ETC","cabin":"x","checked":"x","category":"liquid"}];
+/* 저장소가 막힌 환경(일부 WebView·뷰 전용 링크)에서도 화면이 깨지지 않게 */
+const store = (function () {
+  try {
+    sessionStorage.setItem("__probe", "1");
+    sessionStorage.removeItem("__probe");
+    return sessionStorage;
+  } catch (e) {
+    const mem = {};
+    return {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }
+    };
+  }
+})();
+const ORDER = ["전체","ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ","ETC"];
+const CHO_LIST = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+const CATS = [
+  { key: "all",       label: "전체",      emoji: "📚" },
+  { key: "liquid",    label: "액체류",    emoji: "💧" },
+  { key: "non_liquid",label: "비액체류",  emoji: "📦" }
+];
+const SYNONYMS = {
+  "라이타": "라이터",
+  "라이터": "라이터",
+  "밧데리": "배터리",
+  "빠떼리": "배터리",
+  "베터리": "배터리",
+  "보조밧데리": "보조배터리",
+  "후레쉬": "손전등",
+  "후래쉬": "손전등",
+  "후레시": "손전등",
+  "호신용": "스프레이",
+  "삔": "핀",
+  "고데기": "고데기",
+  "면도칼": "면도",
+  "칼": "칼",
+  "가위": "가위",
+  "화장품": "화장품",
+  "향수": "향수",
+  "술": "주류",
+  "와인": "주류",
+  "소주": "소주",
+  "맥주": "맥주",
+  "담배": "담배",
+  "아이코스": "전자담배",
+  "릴": "전자담배",
+  "줄자": "줄자",
+  "우산": "우산",
+  "셀카봉": "셀카봉",
+  "삼각대": "삼각대"
+};
+
+function getChoseong(str) {
+  let out = "";
+  for (const ch of str) {
+    const code = ch.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      out += CHO_LIST[Math.floor((code - 0xAC00) / 588)];
+    } else if (/[ㄱ-ㅎa-z0-9]/i.test(ch)) {
+      out += ch.toLowerCase();
+    }
+  }
+  return out;
+}
+
+const INDEXED = ITEMS.map(function (it) {
+  const o = Object.assign({}, it);
+  o.norm = (it.ko + " " + it.en).toLowerCase().replace(/\s+/g, "");
+  o.cho = getChoseong(it.ko);
+  return o;
+});
+
+/* ── 분류별 · 초성별 집계 ─────────────────────────────── */
+const catCounts = { all: ITEMS.length, liquid: 0, non_liquid: 0 };
+const choCounts = { all: {}, liquid: {}, non_liquid: {} };
+for (const it of ITEMS) {
+  catCounts[it.category] = (catCounts[it.category] || 0) + 1;
+  for (const c of ["all", it.category]) {
+    choCounts[c][it.initial] = (choCounts[c][it.initial] || 0) + 1;
+  }
+}
+
+let activeCat = store.getItem("ihp_cat") || "all";
+if (!catCounts[activeCat]) activeCat = "all";
+let activeCho = store.getItem("ihp_cho") || "전체";
+let activeFilter = store.getItem("ihp_filter") || "all";
+let query = "";
+
+const headEl = document.getElementById("head");
+const catStrip = document.getElementById("catStrip");
+const choStrip = document.getElementById("choStrip");
+const filterStrip = document.getElementById("filterStrip");
+const qEl = document.getElementById("q");
+const clearBtn = document.getElementById("clearBtn");
+const listEl = document.getElementById("list");
+const countText = document.getElementById("countText");
+const hintEl = document.getElementById("hint");
+
+function syncHeadHeight() {
+  document.documentElement.style.setProperty("--head-h", headEl.offsetHeight + "px");
+}
+
+function renderCats() {
+  for (const btn of catStrip.querySelectorAll(".catbtn")) {
+    btn.classList.toggle("active", btn.dataset.cat === activeCat);
+    const c = btn.querySelector(".cnum");
+    if (c) c.textContent = catCounts[btn.dataset.cat] || 0;
+  }
+}
+
+function renderCho() {
+  const counts = choCounts[activeCat] || {};
+  const live = new Set(ORDER.filter(k => counts[k]));
+  if (activeCho !== "전체" && !live.has(activeCho)) activeCho = "전체";
+  choStrip.innerHTML = "";
+  for (const k of ORDER) {
+    if (k !== "전체" && !counts[k]) continue;
+    const btn = document.createElement("button");
+    const n = k === "전체" ? catCounts[activeCat] : counts[k];
+    btn.className = "chip" + (activeCho === k ? " active" : "");
+    btn.innerHTML = (k === "ETC" ? "A-Z" : k) + `<span class="cnt">${n}</span>`;
+    btn.onclick = () => {
+      activeCho = k;
+      store.setItem("ihp_cho", k);
+      renderCho();
+      renderList();
+    };
+    choStrip.appendChild(btn);
+  }
+}
+
+for (const btn of catStrip.querySelectorAll(".catbtn")) {
+  btn.onclick = () => {
+    activeCat = btn.dataset.cat;
+    store.setItem("ihp_cat", activeCat);
+    renderCats();
+    renderCho();
+    renderList();
+  };
+}
+
+filterStrip.querySelectorAll(".fchip").forEach(btn => {
+  if (btn.dataset.f === activeFilter) btn.classList.add("active");
+  else btn.classList.remove("active");
+  btn.onclick = () => {
+    activeFilter = btn.dataset.f;
+    store.setItem("ihp_filter", activeFilter);
+    filterStrip.querySelectorAll(".fchip").forEach(b => b.classList.toggle("active", b === btn));
+    renderList();
+  };
+});
+
+function badge(label, val) {
+  if (val === "o") return `<span class="b o">${label} O</span>`;
+  if (val === "x") return `<span class="b x">${label} X</span>`;
+  return `<span class="b c">${label} 기준확인</span>`;
+}
+
+function matchesQuery(it, rawQ) {
+  if (!rawQ) return true;
+  const q = rawQ.trim().toLowerCase().replace(/\s+/g, "");
+  if (!q) return true;
+  const mapped = SYNONYMS[q] || q;
+  if (it.norm.includes(q) || it.norm.includes(mapped)) return true;
+  if (/^[ㄱ-ㅎ]+$/.test(q) && it.cho.includes(q)) return true;
+  return false;
+}
+
+function matchesFilter(it) {
+  if (activeFilter === "cabin-o") return it.cabin === "o";
+  if (activeFilter === "cabin-x") return it.cabin === "x";
+  if (activeFilter === "checked-o") return it.checked === "o";
+  if (activeFilter === "checked-x") return it.checked === "x";
+  if (activeFilter === "cond") return !it.cabin || !it.checked;
+  return true;
+}
+
+function catLabel() {
+  const c = CATS.find(x => x.key === activeCat);
+  return c.emoji + " " + c.label;
+}
+
+function renderList() {
+  const mapped = SYNONYMS[query.trim().toLowerCase()];
+  if (mapped && mapped !== query.trim().toLowerCase()) {
+    hintEl.innerHTML = `‘<strong>${query.trim()}</strong>’ → ‘<strong>${mapped}</strong>’ 관련 품목까지 같이 보여드려요`;
+  } else {
+    hintEl.innerHTML = `자음을 누르거나 비슷하게 검색해도 찾아드려요 (예: <strong>라이타</strong> → 라이터)`;
+  }
+
+  const filtered = INDEXED.filter(it => {
+    if (activeCat !== "all" && it.category !== activeCat) return false;
+    if (activeCho !== "전체" && it.initial !== activeCho) return false;
+    if (!matchesFilter(it)) return false;
+    if (!matchesQuery(it, query)) return false;
+    return true;
+  });
+
+  countText.textContent = `${catLabel()} 표시 중: ${filtered.length}건`;
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="empty">조건에 맞는 물품이 없어요.<br>‘<b>전체</b>’ 분류로 바꾸거나 다른 단어로 검색해 보세요.</div>`;
+    return;
+  }
+
+  const groups = new Map();
+  for (const it of filtered) {
+    const g = it.initial === "ETC" ? "A-Z / 숫자" : it.initial;
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(it);
+  }
+
+  let html = "";
+  for (const [g, arr] of groups) {
+    html += `<div class="sec-head">${g} (${arr.length})</div><div class="grid">`;
+    for (const it of arr) {
+      const cls = it.category === "liquid" ? "liq" : "sol";
+      html += `
+        <div class="card ${cls}" data-name="${escapeHtml(it.ko)}" role="button" tabindex="0" aria-label="${escapeHtml(it.ko)} — 품목명 복사하고 항공보안365 열기">
+          <div class="names">
+            <div class="ko">${escapeHtml(it.ko)}</div>
+            ${it.en && it.en !== "-" ? `<div class="en">${escapeHtml(it.en)}</div>` : ""}
+          </div>
+          <div class="badges">
+            ${badge("기내", it.cabin)}
+            ${badge("위탁", it.checked)}
+            <span class="tap">${TAP_LABEL}</span>
+          </div>
+        </div>`;
+    }
+    html += `</div>`;
+  }
+  listEl.innerHTML = html;
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+/* ── v1.2: 물품 카드 탭 → 품목명 자동 복사 + 항공보안365 연결 ───────── */
+const AVSEC_WEB = "https://www.avsec365.or.kr/avsc/airsforbid/list.do";
+const hasBridge = !!(window.AndroidBridge && typeof window.AndroidBridge.openAvsecApp === "function");
+const TAP_LABEL = hasBridge ? "공식 앱 확인 ↗" : "공식 확인 ↗";
+
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1200px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+function copyText(text) {
+  return legacyCopy(text);
+}
+
+let toastTimer = 0;
+function showToast(html) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.innerHTML = html;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 4200);
+}
+
+function openAvsecFor(card) {
+  const name = (card.getAttribute("data-name") || "").trim();
+  if (!name) return;
+
+  card.classList.add("pressed");
+  setTimeout(function () { card.classList.remove("pressed"); }, 220);
+
+  if (hasBridge) {
+    try {
+      window.AndroidBridge.openAvsecApp(name);
+      return;
+    } catch (e) {
+      /* 브릿지 호출이 실패하면 아래 복사 방식으로 */
+    }
+  }
+
+  const safe = escapeHtml(name);
+  const link = `<a href="${AVSEC_WEB}" target="_blank" rel="noopener">항공보안365 열기 ↗</a>`;
+  if (copyText(name)) {
+    showToast(`‘<b>${safe}</b>’ 복사됨 — ${link}에서 붙여넣기 하세요`);
+  } else {
+    openSheet(name);
+  }
+}
+
+function openSheet(name) {
+  const back = document.getElementById("sheetBack");
+  const nameEl = document.getElementById("sheetName");
+  if (!back || !nameEl) return;
+  nameEl.textContent = name;
+  back.hidden = false;
+  const close = document.getElementById("sheetClose");
+  if (close) close.focus();
+}
+
+function closeSheet() {
+  const back = document.getElementById("sheetBack");
+  if (back) back.hidden = true;
+}
+
+(function bindSheet() {
+  const back = document.getElementById("sheetBack");
+  if (!back) return;
+  const close = document.getElementById("sheetClose");
+  if (close) close.addEventListener("click", closeSheet);
+  back.addEventListener("click", function (e) {
+    if (e.target === back) closeSheet();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeSheet();
+  });
+})();
+
+listEl.addEventListener("click", function (e) {
+  const card = e.target.closest && e.target.closest(".card");
+  if (card) openAvsecFor(card);
+});
+
+listEl.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const card = e.target.closest && e.target.closest(".card");
+  if (card) { e.preventDefault(); openAvsecFor(card); }
+});
+
+(function initTapHint() {
+  const el = document.getElementById("tapHint");
+  if (!el) return;
+  el.innerHTML = hasBridge
+    ? "물품을 누르면 <b>품목명이 복사되고 항공보안365 공식 앱</b>이 바로 열려요"
+    : "물품을 누르면 <b>품목명 복사</b>와 항공보안365 공식 사이트 연결을 도와드려요";
+})();
+
+qEl.addEventListener("input", () => {
+  query = qEl.value;
+  clearBtn.classList.toggle("show", query.length > 0);
+  renderList();
+});
+
+clearBtn.addEventListener("click", () => {
+  qEl.value = "";
+  query = "";
+  clearBtn.classList.remove("show");
+  qEl.focus();
+  renderList();
+});
+
+window.addEventListener("resize", syncHeadHeight);
+
+renderCats();
+renderCho();
+renderList();
+syncHeadHeight();
+
+/* ══════════════════════════════════════════════════════════════
+   v1.3 — 탭 전환 + [📸 사진 판별] (Gemini 멀티모달 판별)
+   v2.0 — 큰 글씨 · 큼직한 휴대/위탁 판정 · 간결한 법적 근거
+   v2.1 — [별표 1의2] LAGs 제외물품 예외 · 외국어 라벨 번역 판독 · [🔍 구글 렌즈 열기]
+   v2.2 — [📸 사진 판별] 탭 하단 고정 [별표 1의2] 참고 카드 제거(판정 로직·결과 카드 예외 상자는 유지)
+   v2.3 — 앱 이름 '나는 보안검색원이다(관리자용)'으로 변경(기능·화면은 v2.2와 동일)
+   ══════════════════════════════════════════════════════════════ */
+(function photoTab() {
+  var KEY_NAME = "ihp_gemini_key";
+  var MODEL_LIST = ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-2.5-flash-lite"];
+  var FIXED_NOTE = "※ 「항공기 내 반입금지 위해물품」 별첨 기준: 위 카테고리에 해당하지 않더라도 검색 감독자가 위해하다고 판단할 경우 반입을 제한할 수 있음.";
+  var MAX_SIDE = 1152, JPEG_Q = 0.85;
+
+  function $(id) { return document.getElementById(id); }
+  var tabDict = $("tabDict"), tabPhoto = $("tabPhoto");
+  var dictHead = $("dictHead"), dictMain = $("dictMain"), photoMain = $("photoMain");
+  var btnShoot = $("btnShoot"), btnAlbum = $("btnAlbum");
+  var fileCamera = $("fileCamera"), fileAlbum = $("fileAlbum");
+  var previewBox = $("previewBox"), previewImg = $("previewImg"), previewSize = $("previewSize");
+  var btnClearPhoto = $("btnClearPhoto"), btnAnalyze = $("btnAnalyze");
+  var gStatus = $("gStatus"), resultBox = $("resultBox"), envBanner = $("envBanner");
+  var keyToggle = $("keyToggle"), keyBody = $("keyBody"), keyCaret = $("keyCaret");
+  var keySet = $("keySet");
+  var keyState = $("keyState"), keyInput = $("keyInput"), keyEye = $("keyEye");
+  var keySave = $("keySave"), keyDel = $("keyDel");
+  if (!photoMain || !btnShoot) return;
+
+  var LS = (function () {
+    try { localStorage.setItem("__ihp", "1"); localStorage.removeItem("__ihp"); return localStorage; } catch (e) { return null; }
+  })();
+
+  function getKey() { try { return ((LS && LS.getItem(KEY_NAME)) || "").trim(); } catch (e) { return ""; } }
+  function putKey(v) { try { if (v) LS.setItem(KEY_NAME, v); else LS.removeItem(KEY_NAME); } catch (e) {} }
+  function maskKey(k) { return !k ? "" : (k.length <= 10 ? "••••••••" : k.slice(0, 4) + "••••••••" + k.slice(-4)); }
+
+  function hasNativeGemini() {
+    return !!(window.AndroidBridge && typeof window.AndroidBridge.geminiAnalyze === "function");
+  }
+  /* v2.4w: 일반 HTTPS 웹 호스팅(GitHub Pages 등)은 바깥 인터넷이 열려 있어 Gemini fetch 가 된다.
+     피클 미니앱 화면은 앱이 네트워크를 막으므로 차단 환경으로 본다. */
+  function isPlainWeb() {
+    try {
+      if (typeof location === "undefined" || !location) return false;
+      var proto = String(location.protocol || "");
+      if (proto !== "http:" && proto !== "https:") return false;
+      if (window && window.top && window.self && window.top !== window.self) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    });
+  }
+
+  /* ── 탭 전환 ─────────────────────────────────────────── */
+  function setTab(name) {
+    var isPhoto = name === "photo";
+    dictHead.hidden = isPhoto;
+    dictMain.hidden = isPhoto;
+    photoMain.hidden = !isPhoto;
+    if (tabDict) { tabDict.classList.toggle("active", !isPhoto); tabDict.setAttribute("aria-selected", String(!isPhoto)); }
+    if (tabPhoto) { tabPhoto.classList.toggle("active", isPhoto); tabPhoto.setAttribute("aria-selected", String(isPhoto)); }
+    syncHeadHeight();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (isPhoto) {
+      syncKeyUI();
+      if (!getKey()) openKey(true);
+    }
+  }
+  if (tabDict) tabDict.onclick = function () { setTab("dict"); };
+  if (tabPhoto) tabPhoto.onclick = function () { setTab("photo"); };
+
+  /* ── API 키 설정 ─────────────────────────────────────── */
+  function openKey(open) {
+    keyBody.hidden = !open;
+    keyToggle.setAttribute("aria-expanded", String(!!open));
+    keyCaret.textContent = open ? "▴" : "▾";
+  }
+  function syncKeyUI() {
+    var k = getKey();
+    keyState.textContent = k ? "저장됨" : "미설정";
+    keyState.classList.toggle("on", !!k);
+    keyInput.value = "";
+    keyInput.placeholder = k ? maskKey(k) + " — 바꾸려면 새 키 붙여넣기" : "AIza... 붙여넣기";
+    keyInput.type = "password";
+    keyEye.textContent = "보기";
+  }
+  keyToggle.onclick = function () { openKey(keyBody.hidden); };
+  keyEye.onclick = function () {
+    var show = keyInput.type === "password";
+    keyInput.type = show ? "text" : "password";
+    keyEye.textContent = show ? "숨기기" : "보기";
+  };
+  keySave.onclick = function () {
+    var v = (keyInput.value || "").trim();
+    if (!v) { setStatus("warn", "발급받은 API 키를 붙여넣어 주세요."); openKey(true); return; }
+    putKey(v);
+    syncKeyUI();
+    openKey(false);
+    if (!LS || !getKey()) {
+      setStatus("error", "이 브라우저에서는 키를 저장할 수 없어요(사생활 보호 모드). 일반 탭에서 다시 열어 주세요.");
+      return;
+    }
+    setStatus("ok", "API 키를 저장했어요. 이제 사진을 찍어 판별해 보세요.");
+  };
+  keyDel.onclick = function () {
+    putKey("");
+    syncKeyUI();
+    openKey(true);
+    setStatus("warn", "저장된 키를 삭제했어요.");
+  };
+
+  /* ── 상태 표시 ───────────────────────────────────────── */
+  var statusTimer = 0;
+  function setStatus(kind, msg, sub) {
+    clearTimeout(statusTimer);
+    gStatus.hidden = false;
+    gStatus.className = "gstatus" + (kind === "error" ? " error" : kind === "warn" ? " warn" : "");
+    var icon = kind === "busy" ? '<span class="spinner"></span>' : (kind === "error" ? "⚠️" : kind === "warn" ? "💡" : "✅");
+    gStatus.innerHTML = icon + "<div>" + esc(msg) + (sub ? '<div class="rsub" style="margin-top:4px">' + esc(sub) + "</div>" : "") + "</div>";
+  }
+  function clearStatus() { clearTimeout(statusTimer); gStatus.hidden = true; gStatus.innerHTML = ""; }
+
+  /* ── 사진 선택/촬영 ──────────────────────────────────── */
+  var picked = null, busy = false;
+
+  btnShoot.onclick = function () {
+    try { fileCamera.value = ""; } catch (e) {}
+    if (!fileCamera.click) { setStatus("warn", "이 화면에서는 카메라를 열 수 없어요. 앨범에서 선택해 주세요."); btnAlbum.focus(); return; }
+    fileCamera.click();
+  };
+  btnAlbum.onclick = function () {
+    try { fileAlbum.value = ""; } catch (e) {}
+    fileAlbum.click();
+  };
+  fileCamera.onchange = function () { var f = (this.files || [])[0]; if (f) handleFile(f); };
+  fileAlbum.onchange = function () { var f = (this.files || [])[0]; if (f) handleFile(f); };
+  btnClearPhoto.onclick = function () {
+    picked = null;
+    previewBox.hidden = true;
+    btnAnalyze.hidden = true;
+    resultBox.hidden = true;
+    resultBox.innerHTML = "";
+    clearStatus();
+  };
+
+  function handleFile(file) {
+    setStatus("busy", "사진을 준비하고 있어요…");
+    fileToPicked(file).then(function (p) {
+      picked = p;
+      previewImg.src = p.dataUrl;
+      previewBox.hidden = false;
+      btnAnalyze.hidden = false;
+      previewSize.textContent = p.w + "×" + p.h + " · " + Math.round(p.base64.length * 0.75 / 1024) + "KB";
+      clearStatus();
+      resultBox.hidden = true;
+      resultBox.innerHTML = "";
+    }).catch(function (err) {
+      picked = null;
+      previewBox.hidden = true;
+      btnAnalyze.hidden = true;
+      setStatus("error", (err && err.message) || "사진을 읽지 못했어요.");
+    });
+  }
+
+  function fileToPicked(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file) { reject(new Error("사진 파일이 비어 있어요.")); return; }
+      var fr = new FileReader();
+      fr.onerror = function () { reject(new Error("사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요.")); };
+      fr.onload = function () {
+        var img = new Image();
+        img.onerror = function () {
+          reject(new Error("이 사진 형식은 열 수 없어요. 카메라로 다시 찍거나 JPEG로 저장해 주세요. (아이폰은 설정 › 카메라 › 포맷 › 높은 호환성)"));
+        };
+        img.onload = function () {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) { reject(new Error("사진 크기를 읽을 수 없어요.")); return; }
+          var sc = Math.min(1, MAX_SIDE / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement("canvas");
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var dataUrl;
+          try { dataUrl = cv.toDataURL("image/jpeg", JPEG_Q); }
+          catch (e) { reject(new Error("사진을 변환하지 못했어요.")); return; }
+          resolve({
+            dataUrl: dataUrl,
+            base64: String(dataUrl).split(",")[1] || "",
+            mime: "image/jpeg",
+            w: cw, h: ch,
+            name: file.name || ""
+          });
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  /* ── Gemini 요청 ─────────────────────────────────────── */
+  function buildPrompt() {
+    return [
+      "너는 인천국제공항 보안검색 현장 직원이 쓰는 참고 앱의 판별 도우미다. 첨부한 사진 한 장을 보고 아래 규칙대로만 판별한다.",
+      "이 앱은 현장에서 작은 휴대폰 화면으로 급히 읽는다. 그러니 모든 문장은 현장 용어로 짧게 쓴다. 길게 설명하지 않는다.",
+      "",
+      "[1] 제품명 + 용량·규격 (화면 맨 위에 가장 크게 나온다)",
+      "- productName: 브랜드+제품명까지만 20자 이내로 짧게. 예: '빙그레 바나나맛 우유', '질레트 퓨전5 면도기', '타이레놀 500mg 정', '록시땅 핸드크림', '헤어스프레이 420ml', '리튬이온 보조배터리'.",
+      "- spec: 용량·규격을 숫자 그대로 한 줄. 예: '240ml', '30ml', '420ml', '10000mAh·37Wh', '18V', '칼날 8cm', '총길이 15cm', '500g'. 단위를 붙이고, 라벨에 없으면 빈 값으로 둔다.",
+      "- labelInfo: 그 밖에 라벨에서 읽은 값(성분·도수·수량 등)을 20자 이내로. 예: '에탄올 62%, 1개입'. 없으면 빈 문자열.",
+      "- usage: 이게 무엇에 쓰는 물건인지, 무엇으로 만들어졌고 어떻게 생겼는지를 보안검색관이 바로 이해할 한두 문장(60자 이내). 제품명을 반복하지 말고 '무엇에 쓰는 물건인지'를 적는다. 예: '금속 칼날을 밀어 쓰는 커터칼로 종이·박스 절단용 공구임', '180ml 팩 음료로 액체류 100ml 규정 대상임', '리튬이온 셀을 넣은 휴대폰 충전용 보조배터리임', '에탄올을 추진제 없이 담은 손소독 겔임'.",
+      "- 의약품이면 성분명, 에어로졸이면 추진제 여부, 공구면 날 길이를 알 수 있는 만큼 위 값에 담는다. 사진에 없는 내용은 지어내지 않는다.",
+      "",
+      "[2] 카테고리 (17~18px 배지로 보인다 — 짧은 이름 하나)",
+      "- 다음 중 하나: 액체·분무·겔류 / 칼·가위·도검류 / 공구류 / 가스·인화성 물질 / 리튬배터리·전자기기 / 의약품 / 화장품·생활용품 / 식품·음료 / 둔기·스포츠용품 / 일반 물품 / 확인 필요.",
+      "- 액체·젤·에어로졸인지 고체인지 애매하면(겉이 불투명한 박스·포장이라 내용물이 안 보임, 젤·페이스트, 분말) 단정하지 말고 category와 state를 '확인 필요'로 하고 categoryReason에 이유를 적는다.",
+      "- 위 카테고리에 정확히 들어맞지 않는 물품도 '확인 필요'로 하고 이유를 적는다.",
+      "- categoryReason: 판단 근거 한 문장, 30자 이내.",
+      "",
+      "[3] 객실 휴대 / 위탁 수하물 여부 — 항공보안365·국토교통부 고시 「항공기 내 반입금지 위해물품」 기준",
+      "- cabin(객실 휴대)와 checked(위탁 수하물)를 각각 '가능' / '불가' / '조건부' / '확인 필요' 중 하나로 답한다.",
+      "- cabinShort / checkedShort: 그 판정의 핵심 사유만 14자 이내. 예: '100ml 초과', '칼날 8cm 초과', '위탁만 가능', '기내만 가능', '160Wh 초과', '1개까지 가능', '제한 없음'. 숫자 기준을 먼저 쓴다.",
+      "- cabinDetail / checkedDetail: 조건·예외가 있을 때만 한 문장, 45자 이내. 없으면 빈 값으로 둔다.",
+      "- 성상이 불분명해 기준을 적용할 수 없으면 둘 다 '확인 필요'로 하고 사유를 적는다.",
+      "- 현장 기준 참고: 액체·분무·겔류는 100ml 이하 용기만 기내(1L 투명 지퍼백 1인 1개), 초과분은 위탁. 칼날·끓·드라이버 등은 날 길이 6cm 이하만 기내, 공구류 총길이 10cm 기준(니퍼·렌치·펜치 등). 라이터는 1개만 기내(여분·연료·부탄가스 불가), 성냥·토치·폭죽·화약은 반입 불가. 리튬이온 배터리는 100Wh 이하 기내 가능·위탁 불가(여분), 100~160Wh는 항공사 승인 후 2개, 160Wh 초과 불가. 리튬메탈은 2g 기준. 보조배터리는 기내만. 에어로졸은 100ml 이하 기내, 위탁은 500ml 이하 등 조건.",
+      "- limits: 적용 수치 기준을 25자 이내로. 예: '100ml 이하·1L 지퍼백', '칼날 6cm 이하', '100Wh 이하만 기내'. 없으면 빈 문자열.",
+      "- whyText: 왜 그렇게 제한되거나 허용되는지 구체적 이유를 한두 문장(70자 이내)으로. 현장에서 승객에게 설명할 말투로. 예: '100ml를 넘는 용기는 객실에서 폭발물 제조에 쓰일 수 있어 휴대할 수 없고 위탁으로 보내야 함', '칼날이 6cm를 넘으면 흉기로 쓸 수 있어 객실 반입이 제한되고 위탁만 가능함', '배터리 용량이 100Wh를 넘으면 객실 화재 위험이 커서 위탁할 수 없고 기내 반입만 가능함'.",
+      "",
+      "[3-1] [별표 1의2] LAGs 제외물품 예외 — 100ml 기준보다 먼저 본다 (아주 중요)",
+      "- 국토교통부 고시 「항공기 내 반입금지 위해물품」 [별표 1의2] '휴대반입금지 LAGs 제외물품'에 해당하는 물품은 용기가 100ml(100g)를 넘더라도 비행 중 필요한 적정량에 한해 객실 휴대를 '조건부'(예외 허용)로 판정한다.",
+      "- 처방 약품(의약품): 의사 처방전이 있는 모든 약품.",
+      "- 시판 약품(의약품): 액상 감기약, 액상 위장약, 기침 억제시럽, 젤 캅셀약, 비강스프레이, 콘택트렌즈용제(보존액), 해열파스, 안약, 의료용 식염수 등.",
+      "- 비 의약품(의료목적): 의료목적 얼음·얼음팩, 혈액·혈액제제, 물티슈, 자폐증 환자용 음료 등.",
+      "- 식이처방식(유아·환자): 유아용 우유(모유·분유)·주스·이유식(액체·겔·반죽), 젖당·글루텐 불내증 환자용 식품 등.",
+      "- lagsException: 위 네 구분 중 하나('처방 약품', '시판 약품', '비 의약품(의료목적)', '식이처방식(유아·환자)')를 적고, 해당하지 않으면 '해당 없음'을 적는다.",
+      "- 예외에 해당하면 cabin='조건부', cabinShort='별표1의2 예외'(14자 이내), cabinDetail='비행 중 필요한 적정량만'으로 적고, checked(위탁 수하물)는 위탁 기준대로 따로 판정한다.",
+      "- 이유(whyText)와 법적 근거(lawBrief)에 반드시 '[별표 1의2] LAGs 제외물품' 기준을 밝힌다. 예 whyText: '시판 약품(기침 억제시럽)이라 [별표 1의2] LAGs 제외물품에 해당해 100ml를 넘어도 비행 중 필요한 양은 객실 휴대 가능함'. 예 lawBrief: '항공보안법 제14조 제5항 · [별표 1의2] LAGs 제외물품: 의약품은 100ml 초과해도 적정량 휴대 허용'.",
+      "- lagsNote: 예외 근거를 한 문장(60자 이내)으로. 해당하지 않으면 빈 문자열.",
+      "",
+      "[3-2] 외국어 라벨 판독 — 러시아어·일본어·중국어·아랍어·베트남어 등",
+      "- 라벨이 외국어면 글자를 그대로 옮기지 말고 한국어로 번역해 무슨 약·물품인지 정확히 밝힌다. 예: 러시아산 기침 억제 시럽, 일본 액상 위장약, 중국 비강 스프레이, 베트남 유아용 분유, 아랍어 표기 안약.",
+      "- productName은 '러시아산 기침 억제 시럽'처럼 '원산지·언어 + 번역한 품명' 꼴로 쓴다.",
+      "- labelLanguage에 라벨 언어(예: '러시아어'), labelTranslation에 번역한 라벨 핵심(예: '기침 시럽 100ml · 3세 이상')을 40자 이내로 적는다. 한국어 라벨이면 둘 다 빈 문자열.",
+      "- 번역한 물품이 [별표 1의2] 예외 대상인지까지 판정해 lagsException과 cabin 판정에 반영한다.",
+      "- 라벨을 읽지 못했으면 번역을 지어내지 말고 labelTranslation을 비우고 confidence='낮음', needsReview=true로 한다.",
+      "",
+      "[4] 법적 근거 (간결하게 — 긴 조문 나열 금지)",
+      "- lawBrief: '몇 조 몇 항 → 핵심 제한 내용'을 한 줄로, 60자 이내. 예: '항공보안법 제14조 제5항 · 국토부 고시: 100ml 초과 액체류 기내 휴대 불가', '항공보안법 제21조 · 위해물품: 위탁만 가능'.",
+      "- laws: 실제 적용되는 것만, 최대 2개. name은 법령·고시명(예: '항공보안법', '국토교통부 고시 「항공기 내 반입금지 위해물품」'), article은 '제14조 제5항'·'별표1' 꼴로 짧게, summary는 25자 이내로 핵심만.",
+      "- 액체·분무·겔류면 「항공보안법」 제14조 제5항과 「액체·분무·겔류 등 항공기내 휴대 반입 금지물질 운영기준」을, 위해물품은 국토교통부 고시 「항공기 내 반입금지 위해물품」(별표1)을 근거로 적는다. 위탁 위험물이면 IATA DGR(ICAO Doc 9284)을 덧붙인다.",
+      "- '검색 감독자가 위해하다고 판단하면 제한할 수 있다'는 문구는 앱 화면에 고정으로 나오므로 여기에 다시 쓰지 않는다.",
+      "",
+      "[5] matchKeywords: 앱에 내장된 항공보안365 524건 사전에서 대조할 한국어 검색어 2~4개(예: '손톱깎이', '칼', '라이터', '보조배터리').",
+      "[6] notes: 현장에서 바로 도움이 되는 한 문장, 40자 이내(용기 용량 표기 확인 등). 없으면 빈 문자열.",
+      "[7] 모든 값은 한국어로 쓴다. 결과는 지정된 JSON 스키마 하나만 출력하고 다른 말은 붙이지 않는다."
+    ].join("\n");
+  }
+
+  var SCHEMA = {
+    type: "OBJECT",
+    properties: {
+      productName: { type: "STRING", description: "사진 속 물품의 브랜드+제품명(한국어, 20자 이내)" },
+      productNameEn: { type: "STRING", description: "영문명(없으면 빈 문자열)" },
+      spec: { type: "STRING", description: "용량·규격을 숫자로 짧게. 예: 240ml, 10000mAh·37Wh, 칼날 8cm. 없으면 빈 문자열" },
+      labelInfo: { type: "STRING", description: "라벨의 그 밖의 값(성분·도수·수량) 20자 이내, 없으면 빈 문자열" },
+      usage: { type: "STRING", description: "이 물품의 용도·특징을 한두 문장으로(60자 이내). 예: 금속 칼날을 밀어 쓰는 커터칼로 절단용 공구임" },
+      category: { type: "STRING", enum: ["액체·분무·겔류", "칼·가위·도검류", "공구류", "가스·인화성 물질", "리튬배터리·전자기기", "의약품", "화장품·생활용품", "식품·음료", "둔기·스포츠용품", "일반 물품", "확인 필요"] },
+      categoryReason: { type: "STRING", description: "카테고리 판단 근거 또는 확인 필요 이유(30자 이내)" },
+      confidence: { type: "STRING", enum: ["높음", "보통", "낮음"] },
+      state: { type: "STRING", enum: ["액체", "젤·크림", "에어로졸·분무", "고체", "분말", "해당없음", "확인 필요"] },
+      cabin: { type: "STRING", enum: ["가능", "불가", "조건부", "확인 필요"], description: "객실 휴대 판정" },
+      cabinShort: { type: "STRING", description: "객실 휴대 핵심 사유 14자 이내(예: 100ml 초과)" },
+      cabinDetail: { type: "STRING", description: "객실 휴대 조건·예외 한 문장(45자 이내), 없으면 빈 문자열" },
+      checked: { type: "STRING", enum: ["가능", "불가", "조건부", "확인 필요"], description: "위탁 수하물 판정" },
+      checkedShort: { type: "STRING", description: "위탁 수하물 핵심 사유 14자 이내(예: 위탁만 가능)" },
+      checkedDetail: { type: "STRING", description: "위탁 조건·예외 한 문장(45자 이내), 없으면 빈 문자열" },
+      limits: { type: "STRING", description: "적용 수치 기준 25자 이내(예: 100ml 이하·1L 지퍼백). 없으면 빈 문자열" },
+      lagsException: { type: "STRING", enum: ["해당 없음", "처방 약품", "시판 약품", "비 의약품(의료목적)", "식이처방식(유아·환자)"], description: "[별표 1의2] LAGs 제외물품 구분. 100ml 초과해도 적정량 휴대 허용" },
+      lagsNote: { type: "STRING", description: "[별표 1의2] 예외 근거 한 문장(60자 이내), 해당 없으면 빈 문자열" },
+      labelLanguage: { type: "STRING", description: "라벨이 외국어일 때 그 언어(예: 러시아어). 한국어 라벨이면 빈 문자열" },
+      labelTranslation: { type: "STRING", description: "외국어 라벨을 한국어로 번역한 핵심 내용(40자 이내), 없으면 빈 문자열" },
+      whyText: { type: "STRING", description: "왜 제한·허용되는지 구체적 이유 한두 문장(70자 이내)" },
+      needsReview: { type: "BOOLEAN", description: "성상·카테고리가 불분명해 현장 확인이 필요하면 true" },
+      lawBrief: { type: "STRING", description: "'몇 조 몇 항 → 핵심 제한 내용' 한 줄(60자 이내)" },
+      matchKeywords: { type: "ARRAY", items: { type: "STRING" } },
+      laws: { type: "ARRAY", items: { type: "OBJECT", properties: { name: { type: "STRING" }, article: { type: "STRING" }, summary: { type: "STRING" } }, required: ["name"] } },
+      notes: { type: "STRING" }
+    },
+    required: ["productName", "category", "cabin", "checked", "lawBrief"]
+  };
+
+  var gvSeq = 0, gvWait = {};
+  window.__gvcb = function (id, payload) {
+    var w = gvWait[id];
+    if (!w) return;
+    delete gvWait[id];
+    clearTimeout(w.timer);
+    var data;
+    try { data = typeof payload === "string" ? JSON.parse(payload) : payload; }
+    catch (e) { data = { ok: false, message: "앱 응답을 읽지 못했어요." }; }
+    if (data && data.ok) w.resolve(data);
+    else w.reject(new Error((data && data.message) || "AI 호출에 실패했어요."));
+  };
+
+  function nativeCall(req) {
+    return new Promise(function (resolve, reject) {
+      var id = "g" + (++gvSeq);
+      var timer = setTimeout(function () {
+        delete gvWait[id];
+        reject(new Error("응답이 120초를 넘었어요. 사진을 다시 찍거나 잠시 후 다시 시도해 주세요."));
+      }, 120000);
+      gvWait[id] = { resolve: resolve, reject: reject, timer: timer };
+      try {
+        window.AndroidBridge.geminiAnalyze(JSON.stringify(req), id);
+      } catch (e) {
+        clearTimeout(timer);
+        delete gvWait[id];
+        reject(new Error("앱 기능을 호출하지 못했어요: " + (e && e.message ? e.message : e)));
+      }
+    });
+  }
+
+  function errFromBody(txt, status) {
+    var msg = "";
+    try {
+      var j = JSON.parse(txt);
+      if (j && j.error) msg = j.error.message || j.error.status || "";
+    } catch (e) { msg = ""; }
+    if (status === 400 && /api key/i.test(msg)) return "API 키가 올바르지 않아요. aistudio.google.com/apikey 에서 키를 다시 확인해 주세요.";
+    if (status === 401) return "API 키 인증에 실패했어요. 키를 다시 확인해 주세요.";
+    if (status === 403) return "이 키로는 사용할 수 없어요(권한 거부). 키 제한 설정을 확인해 주세요.";
+    if (status === 429) return "무료 사용량(할당량)을 넘었어요. 잠시 후 또는 내일 다시 시도해 주세요.";
+    if (status === 404) return "모델을 찾지 못했어요.";
+    if (status >= 500) return "Google AI 서버가 잠시 불안정해요. 잠시 후 다시 시도해 주세요.";
+    return "AI 호출 실패(" + status + ")" + (msg ? ": " + msg : "");
+  }
+
+  function apiErr(msg) { var e = new Error(msg); e.apiError = true; return e; }
+
+  function fetchCall(req) {
+    var models = req.models || MODEL_LIST;
+    var idx = 0;
+    function attempt() {
+      if (idx >= models.length) return Promise.reject(apiErr("사용 가능한 모델을 찾지 못했어요. 잠시 후 다시 시도해 주세요."));
+      var m = models[idx++];
+      var url = "https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent";
+      var body = {
+        contents: [{ role: "user", parts: [{ inlineData: { mimeType: req.mimeType, data: req.data } }, { text: req.prompt }] }],
+        generationConfig: { temperature: 0.2, maxOutputTokens: 2048, responseMimeType: "application/json", responseSchema: req.schema }
+      };
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": req.apiKey },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        return r.text().then(function (t) {
+          if (!r.ok) {
+            if (r.status === 404 || (r.status === 400 && /not supported|not found/i.test(t))) return attempt();
+            throw apiErr(errFromBody(t, r.status));
+          }
+          var j = JSON.parse(t);
+          var cand = (j.candidates || [])[0] || {};
+          var parts = (cand.content && cand.content.parts) || [];
+          var text = parts.map(function (p) { return p.text || ""; }).join("").trim();
+          if (!text) throw apiErr("AI가 빈 응답을 보냈어요. 사진을 다시 찍어 보세요.");
+          return { ok: true, text: text, model: m };
+        });
+      }).catch(function (e) {
+        if (e && e.apiError) throw e;
+        throw new Error(isPlainWeb()
+          ? "AI 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요. (피클 미니앱 화면이라면 웹주소 psk3031-jpg.github.io/avsec365 또는 안드로이드 앱 v2.3으로 열어 주세요.)"
+          : "이 화면에서는 외부 인터넷 요청이 차단되어 AI 판별을 할 수 없어요. 웹주소 psk3031-jpg.github.io/avsec365 또는 안드로이드 앱 v2.3에서 사용해 주세요.");
+      });
+    }
+    return attempt();
+  }
+
+  function parseJsonLoose(text) {
+    var t = String(text || "").trim();
+    t = t.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+    try { return JSON.parse(t); } catch (e) {}
+    var s = t.indexOf("{"), e2 = t.lastIndexOf("}");
+    if (s >= 0 && e2 > s) {
+      try { return JSON.parse(t.slice(s, e2 + 1)); } catch (e) {}
+    }
+    throw new Error("AI 응답을 해석하지 못했어요. 다시 시도해 주세요.");
+  }
+
+  /* ── 사전 대조 ───────────────────────────────────────── */
+  function normTxt(s) {
+    return String(s || "").toLowerCase().replace(/\s+/g, "").replace(/[()·,.\-\/＂″]/g, "");
+  }
+  function findDictMatches(r) {
+    var cands = [r.productName, r.productNameEn].concat(r.matchKeywords || []);
+    var norm = cands.map(normTxt).filter(function (s) { return s.length >= 2; });
+    var scored = [];
+    for (var i = 0; i < INDEXED.length; i++) {
+      var it = INDEXED[i];
+      var ko = normTxt(it.ko), en = normTxt(it.en);
+      var best = 0;
+      for (var j = 0; j < norm.length; j++) {
+        var c = norm[j];
+        if (!c) continue;
+        if (ko === c) best = Math.max(best, 100);
+        else if (ko.length >= 2 && (c.indexOf(ko) >= 0 || ko.indexOf(c) >= 0)) best = Math.max(best, 82);
+        else if (en && en !== "" && en.length >= 3 && c.length >= 3 && (en.indexOf(c) >= 0 || c.indexOf(en) >= 0)) best = Math.max(best, 68);
+      }
+      if (best) scored.push({ it: it, best: best });
+    }
+    scored.sort(function (a, b) { return b.best - a.best || a.it.ko.length - b.it.ko.length; });
+    var out = [], seen = {};
+    for (var k = 0; k < scored.length && out.length < 4; k++) {
+      var nm = scored[k].it.ko;
+      if (seen[nm]) continue;
+      seen[nm] = 1;
+      out.push(scored[k].it);
+    }
+    return out;
+  }
+
+  /* ── 결과 렌더 ───────────────────────────────────────── */
+  function pickVal(v) {
+    var s = String(v == null ? "" : v).trim();
+    return (s === "가능" || s === "불가" || s === "조건부" || s === "확인 필요") ? s : "확인 필요";
+  }
+  function vClass(v) { return v === "가능" ? "o" : v === "불가" ? "x" : v === "조건부" ? "c" : "q"; }
+  function dictVal(v) { return v === "o" ? "O" : v === "x" ? "X" : "기준확인"; }
+
+  function normalize(raw) {
+    var r = raw || {};
+    var laws = [];
+    if (Object.prototype.toString.call(r.laws) === "[object Array]") {
+      r.laws.forEach(function (l) {
+        if (!l) return;
+        if (typeof l === "string") laws.push({ name: l, article: "", summary: "" });
+        else laws.push({ name: String(l.name || l.law || ""), article: String(l.article || ""), summary: String(l.summary || "") });
+      });
+    }
+    var kws = [];
+    if (Object.prototype.toString.call(r.matchKeywords) === "[object Array]") {
+      r.matchKeywords.forEach(function (k) { var s = String(k || "").trim(); if (s) kws.push(s); });
+    }
+    var cat = String(r.category || "").trim() || "확인 필요";
+    var review = r.needsReview === true || cat === "확인 필요";
+    function short(v, n) { var t = String(v == null ? "" : v).trim(); return t.length > n ? t.slice(0, n) : t; }
+    var spec = short(r.spec, 18);
+    if (/^(없음|미상|판독\s*불가|라벨\s*판독\s*불가|-+)$/.test(spec)) spec = "";
+    var labelInfo = String(r.labelInfo || "").trim();
+    if (/^(없음|미상|라벨\s*판독\s*불가|-+)$/.test(labelInfo)) labelInfo = "";
+    var labelLanguage = String(r.labelLanguage || "").trim();
+    if (/^(없음|미상|한국어|해당\s*없음|-+)$/.test(labelLanguage)) labelLanguage = "";
+    var labelTranslation = String(r.labelTranslation || "").trim();
+    if (/^(없음|미상|판독\s*불가|라벨\s*판독\s*불가|-+)$/.test(labelTranslation)) labelTranslation = "";
+    var lagsRaw = String(r.lagsException || "").replace(/\s+/g, " ").trim();
+    var lagsException = "";
+    if (lagsRaw && !/^(해당\s*없음|없음|아니오|-+)$/.test(lagsRaw)) {
+      if (lagsRaw.indexOf("식이") >= 0) lagsException = "식이처방식(유아·환자)";
+      else if (lagsRaw.indexOf("처방") >= 0) lagsException = "처방 약품";
+      else if (lagsRaw.indexOf("시판") >= 0) lagsException = "시판 약품";
+      else if (lagsRaw.indexOf("의료") >= 0 || lagsRaw.indexOf("비 의약품") >= 0) lagsException = "비 의약품(의료목적)";
+    }
+    var lagsNote = String(r.lagsNote || "").trim();
+    if (/^(없음|해당\s*없음|-+)$/.test(lagsNote)) lagsNote = "";
+    return {
+      productName: String(r.productName || "").trim() || "판별 불가",
+      productNameEn: String(r.productNameEn || "").trim(),
+      spec: spec,
+      labelInfo: labelInfo,
+      labelLanguage: labelLanguage,
+      labelTranslation: labelTranslation,
+      lagsException: lagsException,
+      lagsNote: lagsNote,
+      usage: String(r.usage || "").trim(),
+      category: cat,
+      categoryReason: String(r.categoryReason || "").trim(),
+      confidence: ["높음", "보통", "낮음"].indexOf(String(r.confidence || "")) >= 0 ? String(r.confidence) : "보통",
+      state: String(r.state || "").trim(),
+      cabin: pickVal(r.cabin), cabinShort: short(r.cabinShort, 20), cabinDetail: String(r.cabinDetail || "").trim(),
+      checked: pickVal(r.checked), checkedShort: short(r.checkedShort, 20), checkedDetail: String(r.checkedDetail || "").trim(),
+      limits: String(r.limits || "").trim(),
+      whyText: String(r.whyText || "").trim(),
+      needsReview: review,
+      lawBrief: String(r.lawBrief || "").trim(),
+      matchKeywords: kws.slice(0, 6),
+      laws: laws,
+      notes: String(r.notes || "").trim()
+    };
+  }
+
+  /* ③ 큼직한 판정 박스 하나 */
+  function vboxHtml(label, v, why) {
+    var cls = vClass(v);
+    var icon = v === "가능" ? "⭕" : v === "불가" ? "❌" : v === "조건부" ? "⚠️" : "❓";
+    return '<div class="vbox ' + cls + '">' +
+      '<div class="vk">' + esc(label) + "</div>" +
+      '<div class="vv">' + icon + " " + esc(v) + "</div>" +
+      (why ? '<div class="vw">' + esc(why) + "</div>" : "") +
+      "</div>";
+  }
+
+  /* ④ 법적 근거 한 줄 — 조문 부분만 강조 */
+  function lawHeadHtml(brief) {
+    var s = String(brief || "").trim();
+    if (!s) return "";
+    var m = /^(.*?(?:제\s*\d+\s*조(?:\s*제?\s*\d+\s*항)?|별표\s*\d+))(.*)$/.exec(s);
+    var body = m ? '<span class="ref">' + esc(m[1].trim()) + "</span>" + esc(m[2]) : esc(s);
+    return '<p class="lawhead">' + body + "</p>";
+  }
+
+  function renderResult(raw, meta, ms) {
+    var r = normalize(raw);
+    var matches = findDictMatches(r);
+    var h = "";
+
+    h += '<div class="rheadline"><span>AI 판별 결과 · ' + esc(meta && meta.model ? meta.model : "gemini") + " · " +
+         (ms ? (ms / 1000).toFixed(1) + "초" : "") + "</span></div>";
+
+    /* ① 제품명 + 용량·규격 */
+    h += '<div class="rcard">' +
+      '<div class="rhead"><span class="rnum">①</span><span class="rlabel">제품명 · 용량</span></div>' +
+      '<div class="rname">' + esc(r.productName) +
+        (r.spec ? ' <span class="spec">(' + esc(r.spec) + ")</span>" : "") + "</div>" +
+      (r.productNameEn ? '<div class="rsub">' + esc(r.productNameEn) + "</div>" : "") +
+      (r.labelInfo ? '<div class="rsub">🏷 ' + esc(r.labelInfo) + "</div>" : "") +
+      (r.labelTranslation ? '<div class="rsub">🌐 라벨 번역' + (r.labelLanguage ? " (" + esc(r.labelLanguage) + ")" : "") + ": " + esc(r.labelTranslation) + "</div>" : "") +
+      '<div class="tagrow">' +
+        '<span class="tag ' + (r.confidence === "높음" ? "o" : r.confidence === "낮음" ? "q" : "") + '">확실도 ' + esc(r.confidence) + "</span>" +
+        (r.state && r.state !== "확인 필요" ? '<span class="tag">성상: ' + esc(r.state) + "</span>" : "") +
+      "</div>" +
+      (r.usage ? '<div class="usage"><span class="uk">💡 용도·특징</span>' + esc(r.usage) + "</div>" : "") +
+      "</div>";
+
+    /* ② 카테고리 */
+    h += '<div class="rcard">' +
+      '<div class="rhead"><span class="rnum">②</span><span class="rlabel">카테고리</span></div>' +
+      '<div class="catrow"><span class="catbadge' + (r.needsReview ? " q" : "") + '">' + esc(r.category) + "</span>" +
+      (r.needsReview && r.category !== "확인 필요" ? '<span class="tag q">확인 필요</span>' : "") + "</div>" +
+      (r.categoryReason ? '<div class="rsub">' + esc(r.categoryReason) + "</div>" : "") +
+      "</div>";
+
+    /* ③ 객실 휴대 / 위탁 수하물 — 가장 크게 */
+    var det = [];
+    if (r.cabinDetail) det.push("<div><b>객실 휴대</b> " + esc(r.cabinDetail) + "</div>");
+    if (r.checkedDetail) det.push("<div><b>위탁 수하물</b> " + esc(r.checkedDetail) + "</div>");
+    if (r.state) det.push("<div><b>성상</b> " + esc(r.state) + "</div>");
+    h += '<div class="rcard">' +
+      '<div class="rhead"><span class="rnum">③</span><span class="rlabel">반입 여부 (항공보안365 기준)</span></div>' +
+      '<div class="vgrid">' +
+        vboxHtml("객실 휴대", r.cabin, r.cabinShort) +
+        vboxHtml("위탁 수하물", r.checked, r.checkedShort) +
+      "</div>" +
+      (r.lagsException ? '<div class="lagsbox"><span class="lbt">✅ [별표 1의2] LAGs 제외물품 — ' + esc(r.lagsException) + "</span>" +
+        "100ml(100g)를 넘어도 비행 중 필요한 적정량이면 객실 휴대 가능(조건부)" +
+        (r.lagsNote ? '<span class="lnote">' + esc(r.lagsNote) + "</span>" : "") + "</div>" : "") +
+      (r.whyText ? '<div class="whybox"><b>왜 그런가요</b>' + esc(r.whyText) + "</div>" : "") +
+      (r.limits ? '<div class="limitline">📏 <b>기준</b> ' + esc(r.limits) + "</div>" : "") +
+      (det.length ? '<details class="rdet"><summary>판단 근거 더 보기</summary>' + det.join("") + "</details>" : "") +
+      "</div>";
+
+    /* ④ 법적 근거(간결) → 비슷한 사전 품목 → 고정 별첨 문구 */
+    var laws = r.laws.filter(function (l) { return l.name; });
+    if (!laws.length && !r.lawBrief) laws = [{ name: "항공보안법", article: "제21조", summary: "항공기 내 반입금지 물품(위해물품) 반입 금지" }];
+    var lawList = laws.length
+      ? '<ul class="laws">' + laws.slice(0, 3).map(function (l) {
+          return "<li><b>" + esc(l.name) + "</b>" + (l.article ? " " + esc(l.article) : "") +
+            (l.summary ? " · " + esc(l.summary) : "") + "</li>";
+        }).join("") + "</ul>"
+      : "";
+    /* 한 줄 근거: lawBrief 가 없으면 첫 법령으로 만들어 준다 */
+    var brief = r.lawBrief;
+    if (!brief && laws.length) {
+      brief = (laws[0].name + (laws[0].article ? " " + laws[0].article : "")) +
+              (laws[0].summary ? " · " + laws[0].summary : "");
+    }
+    h += '<div class="rcard">' +
+      '<div class="rhead"><span class="rnum">④</span><span class="rlabel">법적 근거</span></div>' +
+      lawHeadHtml(brief) +
+      (brief && lawList
+        ? '<details class="rdet"><summary>조문 자세히</summary>' + lawList + "</details>"
+        : lawList) +
+      '<div class="db"><div class="db-title"><span>📚 비슷한 사전 품목</span><span>항공보안365 524건</span></div>' + dbHtml(matches) + "</div>" +
+      '<div class="fixnote">' + esc(FIXED_NOTE) + "</div>" +
+      "</div>";
+
+    if (r.notes) {
+      h += '<div class="rcard"><div class="rhead"><span class="rlabel">📝 현장 참고</span></div><div class="rsub" style="margin-top:0">' + esc(r.notes) + "</div></div>";
+    }
+
+    var kw = (r.matchKeywords[0] || r.productName || "").replace(/"/g, "");
+    h += '<div class="actions">' +
+      '<button class="act ghost" type="button" data-act="search" data-arg="' + esc(kw) + '">📚 사전에서 검색</button>' +
+      '<button class="act" type="button" data-act="official" data-arg="' + esc(r.matchKeywords[0] || r.productName) + '">↗ 항공보안365</button>' +
+      "</div>";
+    h += '<div class="actions" style="margin-top:-4px">' +
+      '<button class="act ghost" type="button" data-act="copy" style="flex:1 1 46%">📋 판별 결과 복사</button>' +
+      '<a class="act ghost" href="https://lens.google.com" target="_blank" rel="noopener" data-lens style="flex:1 1 46%">🔍 구글 렌즈</a>' +
+      "</div>";
+    h += '<details class="raw"><summary>AI 원문 보기</summary><pre>' + esc(meta && meta.text ? meta.text : JSON.stringify(raw, null, 2)) + "</pre></details>";
+
+    lastSummary = buildSummary(r, matches);
+    return h;
+  }
+
+  function dbHtml(matches) {
+    if (!matches.length) {
+      return '<div class="db-empty">사전에서 비슷한 항목을 찾지 못했어요. 아래 <b>항공보안365</b> 버튼으로 공식 앱에서 직접 검색해 확인하세요.</div>';
+    }
+    return matches.map(function (it) {
+      return '<button class="db-item" type="button" data-db="' + esc(it.ko) + '">' +
+        '<span class="nm">' + esc(it.ko) + "</span>" +
+        '<span class="bs"><span class="b ' + (it.cabin === "o" ? "o" : it.cabin === "x" ? "x" : "c") + '">기내 ' + dictVal(it.cabin) + "</span>" +
+        '<span class="b ' + (it.checked === "o" ? "o" : it.checked === "x" ? "x" : "c") + '">위탁 ' + dictVal(it.checked) + "</span></span></button>";
+    }).join("");
+  }
+
+  var lastSummary = "";
+  function buildSummary(r, matches) {
+    var L = [];
+    L.push("[AI 물품 판별] " + r.productName + (r.spec ? " (" + r.spec + ")" : "") + (r.productNameEn ? " / " + r.productNameEn : ""));
+    if (r.labelInfo) L.push("· 라벨: " + r.labelInfo);
+    if (r.labelTranslation) L.push("· 라벨 번역(" + (r.labelLanguage || "외국어") + "): " + r.labelTranslation);
+    if (r.usage) L.push("· 용도·특징: " + r.usage);
+    L.push("· 카테고리: " + r.category + (r.needsReview ? " (확인 필요)" : ""));
+    L.push("· 객실 휴대: " + r.cabin + (r.cabinShort ? " — " + r.cabinShort : ""));
+    L.push("· 위탁 수하물: " + r.checked + (r.checkedShort ? " — " + r.checkedShort : ""));
+    if (r.lagsException) L.push("· [별표 1의2] LAGs 제외물품: " + r.lagsException + (r.lagsNote ? " — " + r.lagsNote : ""));
+    if (r.limits) L.push("· 기준: " + r.limits);
+    if (r.whyText) L.push("· 이유: " + r.whyText);
+    if (matches.length) {
+      L.push("· 사전 대조: " + matches.map(function (m) { return m.ko + " [기내 " + dictVal(m.cabin) + "/위탁 " + dictVal(m.checked) + "]"; }).join(", "));
+    }
+    if (r.lawBrief) L.push("· 법적 근거: " + r.lawBrief);
+    else if (r.laws.length) L.push("· 법적 근거: " + r.laws.map(function (l) { return (l.name || "") + (l.article ? " " + l.article : ""); }).join(" / "));
+    L.push(FIXED_NOTE);
+    return L.join("\n");
+  }
+
+  /* ── 결과 안의 버튼 처리 ─────────────────────────────── */
+  function openOfficial(name) {
+    var nm = String(name || "").trim();
+    if (hasBridge && nm) {
+      try { window.AndroidBridge.openAvsecApp(nm); return; } catch (e) {}
+    }
+    if (!nm) { showToast("품목명이 없어요 — 사전에서 직접 검색해 주세요"); return; }
+    var link = '<a href="' + AVSEC_WEB + '" target="_blank" rel="noopener">항공보안365 열기 ↗</a>';
+    if (copyText(nm)) showToast("‘<b>" + esc(nm) + "</b>’ 복사됨 — " + link + "에서 붙여넣기 하세요");
+    else openSheet(nm);
+  }
+
+  function goDictSearch(q) {
+    setTab("dict");
+    var val = String(q || "").trim();
+    if (val) {
+      qEl.value = val;
+      query = val;
+      clearBtn.classList.toggle("show", true);
+      renderList();
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  resultBox.addEventListener("click", function (e) {
+    var t = e.target;
+    var dbBtn = t && t.closest ? t.closest("[data-db]") : null;
+    if (dbBtn) { openOfficial(dbBtn.getAttribute("data-db")); return; }
+    var act = t && t.closest ? t.closest("[data-act]") : null;
+    if (!act) return;
+    var kind = act.getAttribute("data-act");
+    if (kind === "official") openOfficial(act.getAttribute("data-arg") || "");
+    else if (kind === "search") goDictSearch(act.getAttribute("data-arg") || "");
+    else if (kind === "copy") {
+      if (!lastSummary) return;
+      if (copyText(lastSummary)) showToast("판별 결과를 복사했어요 — 문자·메모에 붙여넣기 하세요");
+      else openSheet(lastSummary);
+    }
+  });
+
+  /* ── 판별 실행 ───────────────────────────────────────── */
+  btnAnalyze.onclick = function () { analyze(); };
+
+  function analyze() {
+    if (busy) return;
+    if (!picked) { setStatus("warn", "먼저 사진을 찍거나 앨범에서 선택해 주세요."); return; }
+    var key = getKey();
+    if (!key) {
+      openKey(true);
+      setStatus("warn", "Gemini API 키를 먼저 저장해 주세요. 아래 설정에서 무료로 발급(3단계)할 수 있어요.");
+      try { if (keySet && keySet.scrollIntoView) keySet.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+      return;
+    }
+    busy = true;
+    btnAnalyze.disabled = true;
+    btnAnalyze.textContent = "🔍 판별 중…";
+    resultBox.hidden = true;
+    resultBox.innerHTML = "";
+    setStatus("busy", "AI가 사진을 분석하고 있어요… (보통 5~15초)");
+    var t0 = Date.now();
+    var req = {
+      apiKey: key,
+      mimeType: picked.mime,
+      data: picked.base64,
+      prompt: buildPrompt(),
+      models: MODEL_LIST,
+      schema: SCHEMA
+    };
+    var run = hasNativeGemini() ? nativeCall(req) : fetchCall(req);
+    run.then(function (res) {
+      var obj = parseJsonLoose(res.text);
+      resultBox.innerHTML = renderResult(obj, res, Date.now() - t0);
+      resultBox.hidden = false;
+      clearStatus();
+      try { window.scrollTo({ top: Math.max(0, resultBox.offsetTop - 72), behavior: "smooth" }); } catch (e) {}
+    }).catch(function (err) {
+      setStatus("error", (err && err.message) || "AI 호출에 실패했어요.",
+        "사진이 흐리거나 물품이 작게 나왔으면 다시 찍어 보세요. 계속 실패하면 키·인터넷 연결을 확인해 주세요.");
+    }).then(function () {
+      busy = false;
+      btnAnalyze.disabled = false;
+      btnAnalyze.textContent = "🔍 물품 판별하기";
+    });
+  }
+
+  /* ── v2.1: [🔍 구글 렌즈 열기] ───────────────────────── */
+  function hasNativeLens() {
+    return !!(window.AndroidBridge && typeof window.AndroidBridge.openGoogleLens === "function");
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("[data-lens]") : null;
+    if (!a) return;
+    /* 미니앱·PC 브라우저는 파일에 적힌 https://lens.google.com 링크가 그대로 열린다. */
+    if (!hasNativeLens()) return;
+    e.preventDefault();
+    try {
+      window.AndroidBridge.openGoogleLens();
+    } catch (err) {
+      showToast("구글 렌즈를 열지 못했어요 — 렌즈 앱·Google 앱 설치를 확인해 주세요");
+    }
+  });
+
+  /* ── 시작 상태 ───────────────────────────────────────── */
+  if (envBanner) envBanner.hidden = !(hasNativeGemini() === false && isPlainWeb() === false);
+  syncKeyUI();
+  openKey(!getKey());
+  photoMain.hidden = true;
+  dictHead.hidden = false;
+  dictMain.hidden = false;
+})();
+</script>
+</body>
+</html>
