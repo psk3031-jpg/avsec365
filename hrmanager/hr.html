@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>나는 검색파트장이다(인사관리용)</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+
+    --red: #E03E3E;
+    --red-soft: rgba(224, 62, 62, 0.12);
+    --amber: #D97706;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --green: #16A34A;
+    --green-soft: rgba(22, 163, 74, 0.12);
+    --blue: #2563EB;
+    --blue-soft: rgba(37, 99, 235, 0.11);
+    --pink: #DB2777;
+    --pink-soft: rgba(219, 39, 119, 0.11);
+
+    --radius-card: 20px;
+    --radius-inner: 12px;
+    --nav-h: 64px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.16);
+      --blue: #60A5FA;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --pink: #F472B6;
+      --pink-soft: rgba(244, 114, 182, 0.16);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);
+  }
+
+  .app-shell {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px 24px;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .page-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .count-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    background: var(--fill);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .btn {
+    appearance: none;
+    border: 0;
+    border-radius: var(--radius-inner);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-key {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: 999px;
+  }
+  .btn-danger {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+
+  .glyph {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Search & Filter */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 6px 14px;
+    margin-bottom: 14px;
+  }
+  .search-bar input {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    width: 100%;
+    min-height: 40px;
+    outline: none;
+  }
+  .search-bar input::placeholder { color: var(--faint); }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Employee Rows */
+  .emp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .emp-row-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .row-delete-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--red-soft);
+    border-radius: var(--radius-inner);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--red);
+  }
+  .emp-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 12px 12px 14px;
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    min-height: 64px;
+    transition: transform 120ms ease-out;
+    border: 0;
+    border-left: 5px solid #EAB308;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    font-family: inherit;
+  }
+  .emp-row.status-read { border-left-color: var(--red); }
+  .emp-row.status-double { border-left-color: var(--green); }
+  .emp-row.status-none { border-left-color: #EAB308; }
+  .emp-row:active { transform: scale(0.985); }
+
+  .avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .avatar.male { background: var(--blue-soft); color: var(--blue); }
+  .avatar.female { background: var(--pink-soft); color: var(--pink); }
+
+  .emp-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .emp-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .emp-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .emp-meta {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+  }
+  .tag-red { background: var(--red-soft); color: var(--red); }
+  .tag-green { background: var(--green-soft); color: var(--green); }
+  .tag-amber { background: var(--amber-soft); color: var(--amber); }
+  .tag-blue { background: var(--blue-soft); color: var(--blue); }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .dot-read { background: var(--red); }
+  .dot-double { background: var(--green); }
+  .dot-none { border: 1.5px solid var(--faint); }
+
+  .empty-box {
+    text-align: center;
+    padding: 22px 12px;
+    color: var(--quiet);
+    font-size: 13px;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--card);
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-around;
+    gap: 6px;
+    box-shadow: 0 -2px 16px rgba(0,0,0,0.06);
+    z-index: 40;
+  }
+  .nav-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    flex: 1;
+    max-width: 140px;
+    min-height: 48px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .nav-btn:active { transform: scale(0.96); }
+  .nav-btn.active {
+    color: var(--text);
+    background: var(--fill);
+  }
+
+  /* Stats */
+  .seg-control {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--fill);
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .seg-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--text);
+  }
+
+  .stat-big-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .stat-big {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .stat-unit {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-left: 3px;
+  }
+
+  .ratio-bar {
+    height: 12px;
+    border-radius: 999px;
+    background: var(--fill);
+    overflow: hidden;
+    display: flex;
+    margin: 10px 0;
+  }
+  .ratio-seg { height: 100%; }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .grid-3-sm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .stat-tile {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 12px;
+    text-align: left;
+    border: 0;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 120ms ease-out;
+  }
+  .stat-tile:active { transform: scale(0.97); }
+  .stat-tile.active {
+    outline: 2px solid var(--key);
+    outline-offset: -2px;
+  }
+  .stat-tile-label {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  .stat-tile-val {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+
+  .name-box {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .name-pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .name-pill {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 34px;
+  }
+
+  /* Org Chart */
+  .org-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .org-col {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 12px;
+    min-width: 0;
+  }
+  .org-col-title {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 8px;
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    margin-bottom: 10px;
+  }
+  .org-cell {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-radius: 10px;
+    padding: 8px 9px;
+    margin-bottom: 6px;
+    font-family: inherit;
+    cursor: pointer;
+    color: var(--text);
+    transition: transform 120ms ease-out;
+  }
+  .org-cell:active { transform: scale(0.98); }
+  .org-cell.male { background: var(--blue-soft); }
+  .org-cell.female { background: var(--pink-soft); }
+  .org-cell-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .org-cell-sub {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Modal / Detail Sheet */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 60;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    background: var(--ground);
+    width: 100%;
+    max-width: 680px;
+    max-height: 92dvh;
+    border-radius: 24px 24px 0 0;
+    overflow-y: auto;
+    padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  }
+  @media (min-width: 680px) {
+    .sheet-backdrop { align-items: center; padding: 20px; }
+    .sheet { border-radius: 24px; max-height: 88dvh; }
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    position: sticky;
+    top: -18px;
+    background: var(--ground);
+    padding: 4px 0 10px;
+    z-index: 5;
+  }
+
+  .form-group { margin-bottom: 14px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin-bottom: 6px;
+  }
+  .input, .textarea, .select {
+    appearance: none;
+    width: 100%;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    border-radius: var(--radius-inner);
+    padding: 11px 13px;
+    min-height: 44px;
+    outline: none;
+  }
+  .input:focus, .textarea:focus, .select:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .textarea {
+    min-height: 88px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  .photo-picker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .photo-preview {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: var(--fill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sub-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .sub-tab {
+    flex: 1;
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .sub-tab.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .log-item {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .log-body { font-size: 13px; line-height: 1.45; }
+  .log-date { font-size: 12px; color: var(--quiet); font-weight: 600; }
+
+  .tenure-banner {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 10px 13px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="glyph-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="glyph-chart-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-7"/></symbol>
+  <symbol id="glyph-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="glyph-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<div class="app-shell">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">나는 검색파트장이다(인사관리용)</h1>
+      <p class="page-sub" id="todayLabel"></p>
+    </div>
+  </header>
+
+  <!-- TAB 1: HOME -->
+  <section id="tab-home">
+    <div class="search-bar">
+      <svg class="glyph" aria-hidden="true" style="color:var(--faint)"><use href="#glyph-search"></use></svg>
+      <input type="search" id="searchInput" placeholder="이름, 사번, 특기, 외국어 검색">
+    </div>
+
+    <div class="chip-row" id="homeFilterRow">
+      <button type="button" class="chip active" data-filter="all">전체</button>
+      <button type="button" class="chip" data-filter="1계">1계</button>
+      <button type="button" class="chip" data-filter="2계">2계</button>
+    </div>
+
+    <!-- 간부 칸 -->
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">간부 <span class="count-pill" id="execCount">0명</span></h2>
+        <button type="button" class="btn btn-key btn-sm" id="addExecBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          추가
+        </button>
+      </div>
+      <div class="emp-list" id="execList"></div>
+    </div>
+
+    <!-- 사원 칸 -->
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">사원 <span class="count-pill" id="staffCount">0명</span></h2>
+        <button type="button" class="btn btn-key btn-sm" id="addStaffBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          추가
+        </button>
+      </div>
+      <div class="emp-list" id="staffList"></div>
+    </div>
+
+    <!-- 퇴사·휴직자 칸 -->
+    <div class="card" id="resignedCard">
+      <div class="section-head">
+        <h2 class="section-title" style="color:var(--quiet)">퇴사 · 휴직자 <span class="count-pill" id="resignedCount">0명</span></h2>
+      </div>
+      <div class="emp-list" id="resignedList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STATS -->
+  <section id="tab-stats" class="hidden">
+    <div class="seg-control">
+      <button type="button" class="seg-btn active" id="statsIncExec">간부 포함</button>
+      <button type="button" class="seg-btn" id="statsExcExec">간부 미포함</button>
+    </div>
+
+    <div class="card">
+      <div class="stat-big-row">
+        <div>
+          <div style="font-size:13px;color:var(--quiet);font-weight:600">총원</div>
+          <div class="stat-big" id="stTotal">0<span class="stat-unit">명</span></div>
+        </div>
+        <div style="text-align:right;font-size:13px;color:var(--quiet)" id="stDeptRatio">1계 0 · 2계 0</div>
+      </div>
+
+      <div class="form-label" style="margin-top:8px">남녀 비율</div>
+      <div class="ratio-bar" id="genderBar"></div>
+      <div class="legend-row" id="genderLegend"></div>
+
+      <div class="form-label" style="margin-top:16px">판독 · 이중 · 미판 비율</div>
+      <div class="ratio-bar" id="readBar"></div>
+      <div class="legend-row" id="readLegend"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">연차별 인원</h2>
+      </div>
+      <div class="grid-3" id="tenureGrid"></div>
+      <div class="name-box hidden" id="tenureNames"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">주특기 · 자격</h2>
+      </div>
+      <div class="grid-2 grid-3-sm" id="skillGrid"></div>
+      <div class="name-box hidden" id="skillNames"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">외국어 가능자</h2>
+      </div>
+      <div class="grid-3" id="langGrid"></div>
+      <div class="name-box hidden" id="langNames"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">1계 · 2계 균형 비교</h2>
+      </div>
+      <div class="grid-2" id="teamCompareGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">직급별 분포 (1급~6급)</h2>
+      </div>
+      <div class="grid-3" id="gradeGrid"></div>
+      <div class="name-box hidden" id="gradeNames"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">직전 연도 인사평가</h2>
+      </div>
+      <div class="grid-3" id="evalGrid"></div>
+      <div class="name-box hidden" id="evalNames"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">근태 · 특이사항 요약</h2>
+      </div>
+      <div id="logSummaryBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">휴직자 복귀 현황 <span class="count-pill" id="leaveStatCount">0명</span></h2>
+      </div>
+      <div id="leaveStatBox"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ORG CHART -->
+  <section id="tab-org" class="hidden">
+    <div class="card" id="orgSummaryCard"></div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">간부 <span class="count-pill" id="orgExecCount">0명</span></h2>
+      </div>
+      <div class="grid-2" id="orgExecGrid"></div>
+    </div>
+
+    <div class="org-columns">
+      <div class="org-col">
+        <div class="org-col-title">1계 <span id="org1Count" style="color:var(--quiet);font-weight:600;font-size:13px"></span></div>
+        <div id="orgCol1"></div>
+      </div>
+      <div class="org-col">
+        <div class="org-col-title">2계 <span id="org2Count" style="color:var(--quiet);font-weight:600;font-size:13px"></span></div>
+        <div id="orgCol2"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="orgSkillSummary"></div>
+  </section>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <button type="button" class="nav-btn active" data-tab="home">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg>
+    <span>홈</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="stats">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+    <span>통계</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="org">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-grid"></use></svg>
+    <span>조직도</span>
+  </button>
+</nav>
+
+<!-- Employee Detail / Add Sheet -->
+<div class="sheet-backdrop" id="empSheet">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 style="margin:0;font-size:18px;font-weight:800" id="sheetTitle">직원 추가</h2>
+      <button type="button" class="btn btn-sm" id="closeSheetBtn">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        닫기
+      </button>
+    </div>
+
+    <div class="sub-tabs" id="detailSubTabs">
+      <button type="button" class="sub-tab active" data-sub="info">기본·특기</button>
+      <button type="button" class="sub-tab" data-sub="attendance">근태</button>
+      <button type="button" class="sub-tab" data-sub="memo">특이사항</button>
+    </div>
+
+    <!-- Sub 1: Info -->
+    <div id="sub-info">
+      <div class="form-group">
+        <label class="form-label">사진</label>
+        <div class="photo-picker">
+          <div class="photo-preview" id="photoPreview">사진</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <label class="btn btn-sm" style="cursor:pointer">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>
+              사진 선택
+              <input type="file" id="fPhotoInput" accept="image/*" style="display:none">
+            </label>
+            <button type="button" class="btn btn-sm hidden" id="removePhotoBtn">지우기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">구분</label>
+          <select class="select" id="fRankType">
+            <option value="사원">사원</option>
+            <option value="간부">간부</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">직책</label>
+          <input type="text" class="input" id="fRole" placeholder="예: 사원, 매니저, 파트장">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">소속 계</label>
+        <div class="chip-row" style="margin-bottom:0" id="fTeamChips">
+          <button type="button" class="chip active" data-val="1계">1계</button>
+          <button type="button" class="chip" data-val="2계">2계</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">이름 *</label>
+          <input type="text" class="input" id="fName" placeholder="홍길동">
+        </div>
+        <div class="form-group">
+          <label class="form-label">직급</label>
+          <select class="select" id="fGrade">
+            <option value="">선택</option>
+            <option value="1급">1급</option>
+            <option value="2급">2급</option>
+            <option value="3급">3급</option>
+            <option value="4급">4급</option>
+            <option value="5급">5급</option>
+            <option value="6급">6급</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">사번</label>
+          <input type="text" class="input" id="fEmpNo" placeholder="예: 20240101">
+        </div>
+        <div class="form-group">
+          <label class="form-label">생년 (선택)</label>
+          <input type="text" class="input" id="fBirthYear" placeholder="예: 95">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">성별</label>
+        <div class="chip-row" style="margin-bottom:0" id="fGenderChips">
+          <button type="button" class="chip active" data-val="남성">남성</button>
+          <button type="button" class="chip" data-val="여성">여성</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">입사일 *</label>
+        <input type="date" class="input" id="fJoinDate">
+      </div>
+
+      <div class="form-group">
+        <div class="tenure-banner">
+          <span style="color:var(--quiet);font-weight:600">자동 계산 근속 기간</span>
+          <span id="fTenurePreview">-</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">전화번호</label>
+          <input type="tel" class="input" id="fPhone" placeholder="010-0000-0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">판독 구분</label>
+          <div class="chip-row" style="margin-bottom:0" id="fReadChips">
+            <button type="button" class="chip" data-val="판독">판독</button>
+            <button type="button" class="chip" data-val="이중">이중</button>
+            <button type="button" class="chip active" data-val="미판">미판</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">주소</label>
+        <input type="text" class="input" id="fAddress" placeholder="거주지 주소">
+      </div>
+
+      <div id="inactiveSection" class="form-group hidden">
+        <div class="card" style="padding:14px;background:var(--fill);margin-bottom:0">
+          <div id="resignEditBox" class="hidden">
+            <label class="form-label">퇴사일</label>
+            <input type="date" class="input" id="fResignedDate" style="background:var(--card)">
+          </div>
+          <div id="leaveEditBox" class="hidden">
+            <div class="grid-2">
+              <div class="form-group" style="margin-bottom:8px">
+                <label class="form-label">휴직 시작일</label>
+                <input type="date" class="input" id="fLeaveDate" style="background:var(--card)">
+              </div>
+              <div class="form-group" style="margin-bottom:8px">
+                <label class="form-label">휴직 기간 (개월)</label>
+                <input type="number" min="1" max="60" class="input" id="fLeaveMonths" style="background:var(--card)" placeholder="3">
+              </div>
+            </div>
+            <div class="tenure-banner" style="background:var(--card)">
+              <span style="color:var(--quiet);font-weight:600">복귀 예정일</span>
+              <span id="fReturnPreview">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">직전 연도 인사평가</label>
+        <div class="chip-row" style="margin-bottom:0" id="fEvalChips">
+          <button type="button" class="chip" data-val="S">S</button>
+          <button type="button" class="chip" data-val="A">A</button>
+          <button type="button" class="chip" data-val="B">B</button>
+          <button type="button" class="chip" data-val="C">C</button>
+          <button type="button" class="chip" data-val="D">D</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">주특기 · 자격 (복수 선택)</label>
+        <div class="chip-row" style="margin-bottom:0" id="fSkillChips">
+          <button type="button" class="chip" data-val="비디오">비디오(BDO)</button>
+          <button type="button" class="chip" data-val="차량">차량(면허)</button>
+          <button type="button" class="chip" data-val="촉수/액체">촉수/액체</button>
+          <button type="button" class="chip" data-val="RI">RI</button>
+          <button type="button" class="chip" data-val="정산">정산</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">외국어 (복수 선택)</label>
+        <div class="chip-row" style="margin-bottom:0" id="fLangChips">
+          <button type="button" class="chip" data-val="영어">영어</button>
+          <button type="button" class="chip" data-val="일어">일어</button>
+          <button type="button" class="chip" data-val="중국어">중국어</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 2: Attendance -->
+    <div id="sub-attendance" class="hidden">
+      <div class="card" style="padding:14px">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">날짜</label>
+            <input type="date" class="input" id="attDate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">구분</label>
+            <select class="select" id="attType">
+              <option value="지각">지각</option>
+              <option value="조퇴">조퇴</option>
+              <option value="결근">결근</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:10px">
+          <label class="form-label">내용/사유</label>
+          <input type="text" class="input" id="attNote" placeholder="사유 또는 시간 입력">
+        </div>
+        <button type="button" class="btn btn-key" style="width:100%" id="addAttBtn">근태 기록 추가</button>
+      </div>
+      <div id="attList"></div>
+    </div>
+
+    <!-- Sub 3: Special Notes / Memos -->
+    <div id="sub-memo" class="hidden">
+      <div class="card" style="padding:14px">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">날짜</label>
+            <input type="date" class="input" id="memoDate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">유형</label>
+            <select class="select" id="memoType">
+              <option value="특이사항">특이사항</option>
+              <option value="민원">민원</option>
+              <option value="포상">상/포상</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:10px">
+          <label class="form-label">내용</label>
+          <textarea class="textarea" id="memoText" placeholder="민원 건, 상 받은 건, 면담 내용 등을 자유롭게 적으세요"></textarea>
+        </div>
+        <button type="button" class="btn btn-key" style="width:100%" id="addMemoBtn">특이사항 추가</button>
+      </div>
+      <div id="memoList"></div>
+    </div>
+
+    <div id="formError" style="color:var(--red);font-size:13px;font-weight:600;margin:8px 0" class="hidden"></div>
+
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button type="button" class="btn hidden" id="restoreEmpBtn">재직 복구</button>
+      <button type="button" class="btn btn-danger hidden" id="deleteEmpBtn">완전 삭제</button>
+      <button type="button" class="btn btn-key" style="flex:1" id="saveEmpBtn">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const PREFIX = 'emp_';
+  let employees = [];
+  let currentTab = 'home';
+  let homeFilter = 'all';
+  let includeExecInStats = true;
+  let selectedTenureKey = null;
+  let selectedSkillKey = null;
+  let selectedLangKey = null;
+  let selectedGradeKey = null;
+  let selectedEvalKey = null;
+
+  // Editing state
+  let editingId = null;
+  let draftPhoto = '';
+  let draftAttendance = [];
+  let draftMemos = [];
+  let deleteConfirmArmed = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  function todayISO() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatTodayHeader() {
+    const d = new Date();
+    const days = ['일', '월', '화', '수', '목', '금', '토'];
+    return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${days[d.getDay()]}) 기준 근속 자동 반영`;
+  }
+
+  function calcReturnDate(startStr, months) {
+    if (!startStr) return '';
+    const m = parseInt(months, 10) || 3;
+    const d = new Date(startStr + 'T00:00:00');
+    if (isNaN(d.getTime())) return '';
+    d.setMonth(d.getMonth() + m);
+    const y = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${y}-${mm}-${dd}`;
+  }
+
+  function calcTenure(joinDateStr) {
+    if (!joinDateStr) return { years: 0, months: 0, days: 0, totalDays: 0, text: '-', bucket: '1년 미만' };
+    const start = new Date(joinDateStr + 'T00:00:00');
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (isNaN(start.getTime()) || start > today) {
+      return { years: 0, months: 0, days: 0, totalDays: 0, text: '0년 0개월', bucket: '1년 미만' };
+    }
+
+    let years = today.getFullYear() - start.getFullYear();
+    let months = today.getMonth() - start.getMonth();
+    let days = today.getDate() - start.getDate();
+
+    if (days < 0) {
+      const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+      days += prevMonth.getDate();
+      months -= 1;
+    }
+    if (months < 0) {
+      months += 12;
+      years -= 1;
+    }
+    const totalDays = Math.floor((today - start) / 86400000);
+    let text = '';
+    if (years > 0) text += `${years}년 `;
+    if (months > 0 || years > 0) text += `${months}개월 `;
+    text += `${days}일`;
+
+    let bucket = '1년 미만';
+    if (years >= 10) bucket = '10년 이상';
+    else if (years >= 5) bucket = '5~9년';
+    else if (years >= 3) bucket = '3~4년';
+    else if (years >= 2) bucket = '2~3년';
+    else if (years >= 1) bucket = '1~2년';
+
+    return { years, months, days, totalDays, text: text.trim(), bucket };
+  }
+
+  function loadAll() {
+    const list = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) {
+        try {
+          const item = JSON.parse(localStorage.getItem(k));
+          if (item && item.id) list.push(item);
+        } catch (e) {}
+      }
+    }
+    employees = list;
+  }
+
+  function saveEmployee(emp) {
+    localStorage.setItem(PREFIX + emp.id, JSON.stringify(emp));
+    loadAll();
+  }
+
+  function removeEmployee(id) {
+    localStorage.removeItem(PREFIX + id);
+    loadAll();
+  }
+
+  function activeEmployees() {
+    return employees.filter(e => !e.resignedDate && !e.leaveDate);
+  }
+
+  function resignedEmployees() {
+    return employees.filter(e => !!(e.resignedDate || e.leaveDate)).sort((a, b) => {
+      const da = b.resignedDate || b.leaveDate || '';
+      const db = a.resignedDate || a.leaveDate || '';
+      return da.localeCompare(db);
+    });
+  }
+
+  function sortByTenureDesc(arr) {
+    return arr.slice().sort((a, b) => {
+      const da = a.joinDate || '9999-99-99';
+      const db = b.joinDate || '9999-99-99';
+      if (da !== db) return da.localeCompare(db); // earlier joinDate = longer tenure first
+      return (a.name || '').localeCompare(b.name || '', 'ko');
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderReadDot(status) {
+    if (status === '판독') return '<span class="dot dot-read" title="판독"></span>';
+    if (status === '이중') return '<span class="dot dot-double" title="이중"></span>';
+    return '<span class="dot dot-none" title="미판"></span>';
+  }
+
+  function renderEmpRow(emp) {
+    const t = calcTenure(emp.joinDate);
+    const genderCls = emp.gender === '여성' ? 'female' : 'male';
+    const avatarHtml = emp.photo
+      ? `<img class="avatar" src="${emp.photo}" alt="">`
+      : `<div class="avatar ${genderCls}">${escapeHtml((emp.name || '?').slice(0, 1))}</div>`;
+
+    const tags = [];
+    if (emp.resignedDate) tags.push('<span class="tag tag-red">퇴사</span>');
+    else if (emp.leaveDate) tags.push('<span class="tag tag-amber">휴직</span>');
+    if (emp.grade) tags.push(`<span class="tag">${escapeHtml(emp.grade)}</span>`);
+    if (emp.prevEval) tags.push(`<span class="tag tag-amber">평가 ${escapeHtml(emp.prevEval)}</span>`);
+    if (emp.role && emp.role !== '사원') tags.push(`<span class="tag">${escapeHtml(emp.role)}</span>`);
+    tags.push(`<span class="tag">${escapeHtml(emp.team || '1계')}</span>`);
+    if (emp.readStatus === '판독') tags.push('<span class="tag tag-red">판독</span>');
+    else if (emp.readStatus === '이중') tags.push('<span class="tag tag-green">이중</span>');
+    else tags.push('<span class="tag">미판</span>');
+
+    (emp.skills || []).forEach(s => tags.push(`<span class="tag tag-blue">${escapeHtml(s)}</span>`));
+    (emp.languages || []).forEach(l => tags.push(`<span class="tag">${escapeHtml(l)}</span>`));
+
+    const metaParts = [];
+    if (emp.resignedDate) {
+      metaParts.push(`${emp.resignedDate.slice(2).replace(/-/g, '.')} 퇴사`);
+    } else if (emp.leaveDate) {
+      const months = parseInt(emp.leaveMonths, 10) || 3;
+      const ret = calcReturnDate(emp.leaveDate, months);
+      metaParts.push(`${emp.leaveDate.slice(2).replace(/-/g, '.')} 휴직(${months}개월 · ${ret ? ret.slice(2).replace(/-/g, '.') + ' 복귀' : '-'})`);
+    }
+    if (emp.joinDate) metaParts.push(`${emp.joinDate.slice(2).replace(/-/g, '.')} 입사`);
+    if (!emp.resignedDate && !emp.leaveDate) metaParts.push(`근속 ${t.text}`);
+    if (emp.empNo) metaParts.push(`사번 ${escapeHtml(emp.empNo)}`);
+
+    const statusCls = emp.readStatus === '판독' ? 'status-read'
+      : emp.readStatus === '이중' ? 'status-double'
+      : 'status-none';
+
+    return `
+      <div class="emp-row-wrap" data-wrap-id="${escapeHtml(emp.id)}">
+        <button type="button" class="emp-row ${statusCls}" data-id="${escapeHtml(emp.id)}">
+          ${avatarHtml}
+          <div class="emp-main">
+            <div class="emp-top">
+              <span class="emp-name">${escapeHtml(emp.name)}</span>
+              ${emp.birthYear ? `<span style="font-size:12px;color:var(--quiet)">(${escapeHtml(emp.birthYear)})</span>` : ''}
+              ${tags.join('')}
+            </div>
+            <div class="emp-meta">${metaParts.join(' · ')}</div>
+          </div>
+          <svg class="glyph" aria-hidden="true" style="color:var(--faint)"><use href="#glyph-chevron-right"></use></svg>
+        </button>
+      </div>
+    `;
+  }
+
+  function renderHome() {
+    const q = ($('searchInput').value || '').trim().toLowerCase();
+    const matches = (emp) => {
+      if (homeFilter !== 'all' && emp.team !== homeFilter) return false;
+      if (!q) return true;
+      const hay = [
+        emp.name, emp.grade, emp.prevEval, emp.empNo, emp.role, emp.team, emp.phone,
+        emp.readStatus, emp.resignedDate, emp.leaveDate, ...(emp.skills || []), ...(emp.languages || [])
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    };
+
+    const filtered = activeEmployees().filter(matches);
+    const resigned = resignedEmployees().filter(matches);
+
+    const execs = sortByTenureDesc(filtered.filter(e => e.rankType === '간부'));
+    const staffs = sortByTenureDesc(filtered.filter(e => e.rankType !== '간부'));
+
+    $('execCount').textContent = `${execs.length}명`;
+    $('staffCount').textContent = `${staffs.length}명`;
+    $('resignedCount').textContent = `${resigned.length}명`;
+
+    $('execList').innerHTML = execs.length
+      ? execs.map(renderEmpRow).join('')
+      : '<div class="empty-box">등록된 간부가 없어요. 위 + 추가 버튼으로 등록하세요.</div>';
+
+    $('staffList').innerHTML = staffs.length
+      ? staffs.map(renderEmpRow).join('')
+      : '<div class="empty-box">등록된 사원이 없어요. 위 + 추가 버튼으로 등록하세요.</div>';
+
+    $('resignedList').innerHTML = resigned.length
+      ? resigned.map(renderEmpRow).join('')
+      : '<div class="empty-box">퇴사·휴직 처리된 직원이 없어요.</div>';
+
+    document.querySelectorAll('#tab-home .emp-row').forEach(btn => {
+      let pressTimer = null;
+      let longPressed = false;
+      const empObj = employees.find(e => e.id === btn.dataset.id);
+      const isInactive = !!(empObj && (empObj.resignedDate || empObj.leaveDate));
+
+      const showDeleteBar = () => {
+        longPressed = true;
+        document.querySelectorAll('.row-delete-bar').forEach(el => el.remove());
+        const wrap = btn.closest('.emp-row-wrap');
+        if (!wrap) return;
+        const bar = document.createElement('div');
+        bar.className = 'row-delete-bar';
+        bar.innerHTML = isInactive
+          ? `
+            <span>완전 삭제할까요?</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-sm" data-cancel-del>취소</button>
+              <button type="button" class="btn btn-sm btn-danger" data-confirm-del>완전 삭제</button>
+            </div>
+          `
+          : `
+            <span>선택하세요</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm" data-cancel-del>취소</button>
+              <button type="button" class="btn btn-sm" style="background:var(--blue-soft);color:var(--blue)" data-confirm-leave>휴직 이동</button>
+              <button type="button" class="btn btn-sm" style="background:var(--amber-soft);color:var(--amber)" data-confirm-resign>퇴사 이동</button>
+              <button type="button" class="btn btn-sm btn-danger" data-confirm-del>완전 삭제</button>
+            </div>
+          `;
+        bar.querySelector('[data-cancel-del]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          bar.remove();
+        });
+        const leaveBtn = bar.querySelector('[data-confirm-leave]');
+        if (leaveBtn) {
+          leaveBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (empObj) {
+              empObj.leaveDate = todayISO();
+              empObj.leaveMonths = empObj.leaveMonths || 3;
+              delete empObj.resignedDate;
+              saveEmployee(empObj);
+            }
+            renderAll();
+          });
+        }
+        const resignBtn = bar.querySelector('[data-confirm-resign]');
+        if (resignBtn) {
+          resignBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (empObj) {
+              empObj.resignedDate = todayISO();
+              delete empObj.leaveDate;
+              saveEmployee(empObj);
+            }
+            renderAll();
+          });
+        }
+        bar.querySelector('[data-confirm-del]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          removeEmployee(btn.dataset.id);
+          renderAll();
+        });
+        wrap.appendChild(bar);
+      };
+
+      btn.addEventListener('pointerdown', () => {
+        longPressed = false;
+        pressTimer = setTimeout(showDeleteBar, 500);
+      });
+      const cancelPress = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
+      btn.addEventListener('pointerup', cancelPress);
+      btn.addEventListener('pointerleave', cancelPress);
+      btn.addEventListener('pointercancel', cancelPress);
+      btn.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        showDeleteBar();
+      });
+      btn.addEventListener('click', () => {
+        if (longPressed) { longPressed = false; return; }
+        openEditSheet(btn.dataset.id);
+      });
+    });
+  }
+
+  function pct(n, total) {
+    if (!total) return 0;
+    return Math.round((n / total) * 100);
+  }
+
+  function renderNameBox(containerId, title, list) {
+    const box = $(containerId);
+    if (!title) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+    box.classList.remove('hidden');
+    if (!list.length) {
+      box.innerHTML = `<strong>${escapeHtml(title)}</strong><div style="color:var(--quiet);margin-top:4px">해당 인원이 없어요.</div>`;
+      return;
+    }
+    box.innerHTML = `
+      <strong>${escapeHtml(title)} (${list.length}명)</strong>
+      <div class="name-pill-list">
+        ${list.map(e => `<button type="button" class="name-pill" data-id="${escapeHtml(e.id)}">${escapeHtml(e.name)} · ${escapeHtml(e.team || '1계')}</button>`).join('')}
+      </div>
+    `;
+    box.querySelectorAll('.name-pill').forEach(btn => {
+      btn.addEventListener('click', () => openEditSheet(btn.dataset.id));
+    });
+  }
+
+  function renderStats() {
+    const active = activeEmployees();
+    const pool = includeExecInStats
+      ? active.slice()
+      : active.filter(e => e.rankType !== '간부');
+
+    const total = pool.length;
+    const t1 = pool.filter(e => (e.team || '1계') === '1계').length;
+    const t2 = pool.filter(e => e.team === '2계').length;
+    $('stTotal').innerHTML = `${total}<span class="stat-unit">명</span>`;
+    $('stDeptRatio').textContent = `1계 ${t1}명 · 2계 ${t2}명`;
+
+    // Gender
+    const male = pool.filter(e => e.gender !== '여성').length;
+    const female = pool.filter(e => e.gender === '여성').length;
+    $('genderBar').innerHTML = total ? `
+      <div class="ratio-seg" style="width:${pct(male, total)}%;background:var(--blue)"></div>
+      <div class="ratio-seg" style="width:${100 - pct(male, total)}%;background:var(--pink)"></div>
+    ` : '';
+    $('genderLegend').innerHTML = `
+      <div class="legend-item"><span class="dot" style="background:var(--blue)"></span>남성 ${male}명 (${pct(male, total)}%)</div>
+      <div class="legend-item"><span class="dot" style="background:var(--pink)"></span>여성 ${female}명 (${pct(female, total)}%)</div>
+    `;
+
+    // Read status: 판독, 이중, 미판
+    const rRead = pool.filter(e => e.readStatus === '판독').length;
+    const rDouble = pool.filter(e => e.readStatus === '이중').length;
+    const rNone = pool.filter(e => e.readStatus !== '판독' && e.readStatus !== '이중').length;
+    const pRead = pct(rRead, total);
+    const pDouble = pct(rDouble, total);
+    const pNone = total ? Math.max(0, 100 - pRead - pDouble) : 0;
+    $('readBar').innerHTML = total ? `
+      <div class="ratio-seg" style="width:${pRead}%;background:var(--red)"></div>
+      <div class="ratio-seg" style="width:${pDouble}%;background:var(--green)"></div>
+      <div class="ratio-seg" style="width:${pNone}%;background:var(--faint)"></div>
+    ` : '';
+    $('readLegend').innerHTML = `
+      <div class="legend-item"><span class="dot dot-read"></span>판독 ${rRead}명 (${pRead}%)</div>
+      <div class="legend-item"><span class="dot dot-double"></span>이중 ${rDouble}명 (${pDouble}%)</div>
+      <div class="legend-item"><span class="dot" style="background:var(--faint)"></span>미판 ${rNone}명 (${pNone}%)</div>
+    `;
+
+    // Tenure buckets
+    const buckets = ['1년 미만', '1~2년', '2~3년', '3~4년', '5~9년', '10년 이상'];
+    $('tenureGrid').innerHTML = buckets.map(b => {
+      const cnt = pool.filter(e => calcTenure(e.joinDate).bucket === b).length;
+      const active = selectedTenureKey === b ? 'active' : '';
+      return `
+        <button type="button" class="stat-tile ${active}" data-bucket="${b}">
+          <div class="stat-tile-label">${b}</div>
+          <div class="stat-tile-val">${cnt}명</div>
+        </button>
+      `;
+    }).join('');
+    $('tenureGrid').querySelectorAll('.stat-tile').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const b = btn.dataset.bucket;
+        selectedTenureKey = selectedTenureKey === b ? null : b;
+        renderStats();
+      });
+    });
+    if (selectedTenureKey) {
+      const list = sortByTenureDesc(pool.filter(e => calcTenure(e.joinDate).bucket === selectedTenureKey));
+      renderNameBox('tenureNames', `근속 ${selectedTenureKey}`, list);
+    } else {
+      renderNameBox('tenureNames', null, []);
+    }
+
+    // Skills
+    const skills = [
+      { key: 'RI', label: 'RI' },
+      { key: '촉수/액체', label: '촉수/액체' },
+      { key: '정산', label: '정산' },
+      { key: '비디오', label: '비디오(BDO)' },
+      { key: '차량', label: '차량(면허)' }
+    ];
+    $('skillGrid').innerHTML = skills.map(s => {
+      const cnt = pool.filter(e => (e.skills || []).includes(s.key)).length;
+      const active = selectedSkillKey === s.key ? 'active' : '';
+      return `
+        <button type="button" class="stat-tile ${active}" data-skill="${s.key}">
+          <div class="stat-tile-label">${s.label}</div>
+          <div class="stat-tile-val">${cnt}명</div>
+        </button>
+      `;
+    }).join('');
+    $('skillGrid').querySelectorAll('.stat-tile').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.skill;
+        selectedSkillKey = selectedSkillKey === k ? null : k;
+        renderStats();
+      });
+    });
+    if (selectedSkillKey) {
+      const label = skills.find(s => s.key === selectedSkillKey)?.label || selectedSkillKey;
+      const list = sortByTenureDesc(pool.filter(e => (e.skills || []).includes(selectedSkillKey)));
+      renderNameBox('skillNames', label, list);
+    } else {
+      renderNameBox('skillNames', null, []);
+    }
+
+    // Languages
+    const langs = ['영어', '일어', '중국어'];
+    $('langGrid').innerHTML = langs.map(l => {
+      const cnt = pool.filter(e => (e.languages || []).includes(l)).length;
+      const active = selectedLangKey === l ? 'active' : '';
+      return `
+        <button type="button" class="stat-tile ${active}" data-lang="${l}">
+          <div class="stat-tile-label">${l}</div>
+          <div class="stat-tile-val">${cnt}명</div>
+        </button>
+      `;
+    }).join('');
+    $('langGrid').querySelectorAll('.stat-tile').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.lang;
+        selectedLangKey = selectedLangKey === k ? null : k;
+        renderStats();
+      });
+    });
+    if (selectedLangKey) {
+      const list = sortByTenureDesc(pool.filter(e => (e.languages || []).includes(selectedLangKey)));
+      renderNameBox('langNames', `${selectedLangKey} 가능자`, list);
+    } else {
+      renderNameBox('langNames', null, []);
+    }
+
+    // 1계 vs 2계 균형 비교
+    $('teamCompareGrid').innerHTML = ['1계', '2계'].map(tm => {
+      const tp = pool.filter(e => (e.team || '1계') === tm);
+      const tmMale = tp.filter(e => e.gender !== '여성').length;
+      const tmFem = tp.filter(e => e.gender === '여성').length;
+      const tmR = tp.filter(e => e.readStatus === '판독').length;
+      const tmD = tp.filter(e => e.readStatus === '이중').length;
+      const tmN = tp.filter(e => e.readStatus !== '판독' && e.readStatus !== '이중').length;
+      const skCounts = ['비디오', '차량', '촉수/액체', 'RI', '정산'].map(sk => {
+        const c = tp.filter(e => (e.skills || []).includes(sk)).length;
+        return `${sk} ${c}`;
+      }).join(' · ');
+      return `
+        <div style="background:var(--fill);border-radius:var(--radius-inner);padding:12px">
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px">${tm} (${tp.length}명)</div>
+          <div style="font-size:12px;color:var(--quiet);line-height:1.55">
+            남 ${tmMale} · 여 ${tmFem}<br>
+            판독 ${tmR} · 이중 ${tmD} · 미판 ${tmN}<br>
+            ${skCounts}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // 직급별 분포 (1급~6급)
+    const grades = ['1급', '2급', '3급', '4급', '5급', '6급'];
+    $('gradeGrid').innerHTML = grades.map(g => {
+      const cnt = pool.filter(e => e.grade === g).length;
+      const activeCls = selectedGradeKey === g ? 'active' : '';
+      return `
+        <button type="button" class="stat-tile ${activeCls}" data-grade="${g}">
+          <div class="stat-tile-label">${g}</div>
+          <div class="stat-tile-val">${cnt}명</div>
+        </button>
+      `;
+    }).join('');
+    $('gradeGrid').querySelectorAll('.stat-tile').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const g = btn.dataset.grade;
+        selectedGradeKey = selectedGradeKey === g ? null : g;
+        renderStats();
+      });
+    });
+    if (selectedGradeKey) {
+      const list = sortByTenureDesc(pool.filter(e => e.grade === selectedGradeKey));
+      renderNameBox('gradeNames', `${selectedGradeKey}`, list);
+    } else {
+      renderNameBox('gradeNames', null, []);
+    }
+
+    // 직전 연도 인사평가 (S~D)
+    const evals = ['S', 'A', 'B', 'C', 'D'];
+    $('evalGrid').innerHTML = evals.map(ev => {
+      const cnt = pool.filter(e => e.prevEval === ev).length;
+      const activeCls = selectedEvalKey === ev ? 'active' : '';
+      return `
+        <button type="button" class="stat-tile ${activeCls}" data-eval="${ev}">
+          <div class="stat-tile-label">${ev}등급</div>
+          <div class="stat-tile-val">${cnt}명</div>
+        </button>
+      `;
+    }).join('');
+    $('evalGrid').querySelectorAll('.stat-tile').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ev = btn.dataset.eval;
+        selectedEvalKey = selectedEvalKey === ev ? null : ev;
+        renderStats();
+      });
+    });
+    if (selectedEvalKey) {
+      const list = sortByTenureDesc(pool.filter(e => e.prevEval === selectedEvalKey));
+      renderNameBox('evalNames', `인사평가 ${selectedEvalKey}`, list);
+    } else {
+      renderNameBox('evalNames', null, []);
+    }
+
+    // 근태·특이사항 요약
+    let lateC = 0, earlyC = 0, absC = 0, compC = 0, rewardC = 0;
+    const notableEmps = [];
+    pool.forEach(e => {
+      const atts = e.attendance || [];
+      const mems = e.memos || [];
+      atts.forEach(a => {
+        if (a.type === '지각') lateC++;
+        else if (a.type === '조퇴') earlyC++;
+        else if (a.type === '결근') absC++;
+      });
+      mems.forEach(m => {
+        if (m.type === '민원') compC++;
+        else if (m.type === '포상') rewardC++;
+      });
+      if (atts.length || mems.length) {
+        notableEmps.push({ emp: e, att: atts.length, mem: mems.length });
+      }
+    });
+    $('logSummaryBox').innerHTML = `
+      <div class="legend-row" style="margin-bottom:10px">
+        <span class="tag">지각 ${lateC}</span>
+        <span class="tag">조퇴 ${earlyC}</span>
+        <span class="tag tag-red">결근 ${absC}</span>
+        <span class="tag tag-amber">민원 ${compC}</span>
+        <span class="tag tag-green">포상 ${rewardC}</span>
+      </div>
+      ${notableEmps.length
+        ? `<div class="name-pill-list">${notableEmps.map(x => `<button type="button" class="name-pill" data-id="${escapeHtml(x.emp.id)}">${escapeHtml(x.emp.name)} (근태 ${x.att}·메모 ${x.mem})</button>`).join('')}</div>`
+        : '<div style="font-size:13px;color:var(--quiet)">등록된 근태·특이사항 기록이 없어요.</div>'
+      }
+    `;
+    $('logSummaryBox').querySelectorAll('.name-pill').forEach(btn => {
+      btn.addEventListener('click', () => openEditSheet(btn.dataset.id));
+    });
+
+    // 휴직자 복귀 현황
+    const onLeave = employees
+      .filter(e => !!e.leaveDate)
+      .map(e => ({ emp: e, ret: calcReturnDate(e.leaveDate, e.leaveMonths || 3) }))
+      .sort((a, b) => (a.ret || '9999').localeCompare(b.ret || '9999'));
+    $('leaveStatCount').textContent = `${onLeave.length}명`;
+    $('leaveStatBox').innerHTML = onLeave.length
+      ? onLeave.map(x => `
+          <button type="button" class="name-pill" style="margin:0 6px 6px 0" data-id="${escapeHtml(x.emp.id)}">
+            ${escapeHtml(x.emp.name)} · ${x.ret ? x.ret.slice(2).replace(/-/g, '.') + ' 복귀' : '복귀일 미정'}
+          </button>
+        `).join('')
+      : '<div style="font-size:13px;color:var(--quiet)">현재 휴직 중인 직원이 없어요.</div>';
+    $('leaveStatBox').querySelectorAll('.name-pill').forEach(btn => {
+      btn.addEventListener('click', () => openEditSheet(btn.dataset.id));
+    });
+  }
+
+  function renderOrgCell(emp) {
+    const gCls = emp.gender === '여성' ? 'female' : 'male';
+    const joinShort = emp.joinDate ? emp.joinDate.slice(2).replace(/-/g, '.') : '-';
+    return `
+      <button type="button" class="org-cell ${gCls}" data-id="${escapeHtml(emp.id)}">
+        <div class="org-cell-top">
+          <span>${escapeHtml(emp.name)}${emp.birthYear ? `(${escapeHtml(emp.birthYear)})` : ''}</span>
+          ${renderReadDot(emp.readStatus)}
+        </div>
+        <div class="org-cell-sub">${emp.grade ? escapeHtml(emp.grade) + ' · ' : ''}${joinShort}${emp.phone ? ' · ' + escapeHtml(emp.phone) : ''}</div>
+      </button>
+    `;
+  }
+
+  function renderOrg() {
+    const active = activeEmployees();
+    const total = active.length;
+    const male = active.filter(e => e.gender !== '여성').length;
+    const female = active.filter(e => e.gender === '여성').length;
+    const rRead = active.filter(e => e.readStatus === '판독').length;
+    const rDouble = active.filter(e => e.readStatus === '이중').length;
+    const rNone = active.filter(e => e.readStatus !== '판독' && e.readStatus !== '이중').length;
+
+    $('orgSummaryCard').innerHTML = `
+      <div class="section-head" style="margin-bottom:8px">
+        <h2 class="section-title">인원 현황</h2>
+        <span class="count-pill">총원 ${total}명</span>
+      </div>
+      <div class="legend-row" style="margin-bottom:6px">
+        <div class="legend-item"><span class="dot" style="background:var(--blue)"></span>남 ${male}</div>
+        <div class="legend-item"><span class="dot" style="background:var(--pink)"></span>여 ${female}</div>
+        <div class="legend-item"><span class="dot dot-read"></span>판독 ${rRead}</div>
+        <div class="legend-item"><span class="dot dot-double"></span>이중 ${rDouble}</div>
+        <div class="legend-item"><span class="dot dot-none"></span>미판 ${rNone}</div>
+      </div>
+    `;
+
+    const execs = sortByTenureDesc(active.filter(e => e.rankType === '간부'));
+    $('orgExecCount').textContent = `${execs.length}명`;
+    $('orgExecGrid').innerHTML = execs.length
+      ? execs.map(e => {
+          const gCls = e.gender === '여성' ? 'female' : 'male';
+          return `
+            <button type="button" class="org-cell ${gCls}" data-id="${escapeHtml(e.id)}" style="margin-bottom:0">
+              <div class="org-cell-top">
+                <span>${escapeHtml(e.role || '간부')} · ${escapeHtml(e.name)}</span>
+                ${renderReadDot(e.readStatus)}
+              </div>
+              <div class="org-cell-sub">${escapeHtml(e.team || '1계')} · ${e.joinDate ? e.joinDate.slice(2).replace(/-/g, '.') : '-'}</div>
+            </button>
+          `;
+        }).join('')
+      : '<div class="empty-box" style="grid-column:1/-1;padding:10px">등록된 간부가 없어요</div>';
+
+    const col1 = sortByTenureDesc(active.filter(e => e.rankType !== '간부' && (e.team || '1계') === '1계'));
+    const col2 = sortByTenureDesc(active.filter(e => e.rankType !== '간부' && e.team === '2계'));
+    $('org1Count').textContent = `${col1.length}명`;
+    $('org2Count').textContent = `${col2.length}명`;
+    $('orgCol1').innerHTML = col1.length ? col1.map(renderOrgCell).join('') : '<div class="empty-box">인원 없음</div>';
+    $('orgCol2').innerHTML = col2.length ? col2.map(renderOrgCell).join('') : '<div class="empty-box">인원 없음</div>';
+
+    const skillNames = ['비디오', '차량', '촉수/액체', 'RI', '정산'];
+    $('orgSkillSummary').innerHTML = `
+      <h2 class="section-title" style="margin-bottom:10px">역할별 편성</h2>
+      ${skillNames.map(sk => {
+        const names = sortByTenureDesc(active.filter(e => (e.skills || []).includes(sk))).map(e => e.name);
+        return `<div style="font-size:13px;margin-bottom:6px;line-height:1.45"><strong>${sk}</strong> <span style="color:var(--quiet)">${names.length ? names.join(', ') : '-'}</span></div>`;
+      }).join('')}
+    `;
+
+    document.querySelectorAll('#tab-org .org-cell').forEach(btn => {
+      btn.addEventListener('click', () => openEditSheet(btn.dataset.id));
+    });
+  }
+
+  function renderAll() {
+    $('todayLabel').textContent = formatTodayHeader();
+    renderHome();
+    renderStats();
+    renderOrg();
+  }
+
+  // Tab switching
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTab = btn.dataset.tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+      $('tab-home').classList.toggle('hidden', currentTab !== 'home');
+      $('tab-stats').classList.toggle('hidden', currentTab !== 'stats');
+      $('tab-org').classList.toggle('hidden', currentTab !== 'org');
+      renderAll();
+    });
+  });
+
+  // Home filters
+  $('searchInput').addEventListener('input', renderHome);
+  document.querySelectorAll('#homeFilterRow .chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      homeFilter = ch.dataset.filter;
+      document.querySelectorAll('#homeFilterRow .chip').forEach(c => c.classList.toggle('active', c === ch));
+      renderHome();
+    });
+  });
+
+  // Stats toggle
+  $('statsIncExec').addEventListener('click', () => {
+    includeExecInStats = true;
+    $('statsIncExec').classList.add('active');
+    $('statsExcExec').classList.remove('active');
+    renderStats();
+  });
+  $('statsExcExec').addEventListener('click', () => {
+    includeExecInStats = false;
+    $('statsExcExec').classList.add('active');
+    $('statsIncExec').classList.remove('active');
+    renderStats();
+  });
+
+  // Chip helpers inside form
+  function setupSingleChipGroup(groupId) {
+    const group = $(groupId);
+    group.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        ch.classList.add('active');
+      });
+    });
+  }
+  function setSingleChip(groupId, val) {
+    $(groupId).querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.val === val));
+  }
+  function getSingleChip(groupId) {
+    const active = $(groupId).querySelector('.chip.active');
+    return active ? active.dataset.val : '';
+  }
+
+  function setupMultiChipGroup(groupId) {
+    $(groupId).querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => ch.classList.toggle('active'));
+    });
+  }
+  function setMultiChips(groupId, vals) {
+    const set = new Set(vals || []);
+    $(groupId).querySelectorAll('.chip').forEach(c => c.classList.toggle('active', set.has(c.dataset.val)));
+  }
+  function getMultiChips(groupId) {
+    return Array.from($(groupId).querySelectorAll('.chip.active')).map(c => c.dataset.val);
+  }
+
+  function setupOptionalSingleChipGroup(groupId) {
+    const group = $(groupId);
+    group.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        const wasActive = ch.classList.contains('active');
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        if (!wasActive) ch.classList.add('active');
+      });
+    });
+  }
+
+  setupSingleChipGroup('fTeamChips');
+  setupSingleChipGroup('fGenderChips');
+  setupSingleChipGroup('fReadChips');
+  setupOptionalSingleChipGroup('fEvalChips');
+  setupMultiChipGroup('fSkillChips');
+  setupMultiChipGroup('fLangChips');
+
+  // Detail sub-tabs
+  function switchSubTab(sub) {
+    document.querySelectorAll('#detailSubTabs .sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+    $('sub-info').classList.toggle('hidden', sub !== 'info');
+    $('sub-attendance').classList.toggle('hidden', sub !== 'attendance');
+    $('sub-memo').classList.toggle('hidden', sub !== 'memo');
+  }
+  document.querySelectorAll('#detailSubTabs .sub-tab').forEach(b => {
+    b.addEventListener('click', () => switchSubTab(b.dataset.sub));
+  });
+
+  // Photo resize & preview
+  function updatePhotoPreview() {
+    const box = $('photoPreview');
+    if (draftPhoto) {
+      box.innerHTML = `<img src="${draftPhoto}" alt="">`;
+      $('removePhotoBtn').classList.remove('hidden');
+    } else {
+      box.textContent = ($('fName').value || '사진').slice(0, 1) || '사진';
+      $('removePhotoBtn').classList.add('hidden');
+    }
+  }
+  $('fPhotoInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 240;
+        let w = img.width, h = img.height;
+        if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+        else if (h >= w && h > max) { w = Math.round(w * max / h); h = max; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        draftPhoto = canvas.toDataURL('image/jpeg', 0.78);
+        updatePhotoPreview();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  });
+  $('removePhotoBtn').addEventListener('click', () => {
+    draftPhoto = '';
+    updatePhotoPreview();
+  });
+
+  $('fJoinDate').addEventListener('input', () => {
+    $('fTenurePreview').textContent = calcTenure($('fJoinDate').value).text;
+  });
+
+  function updateReturnPreview() {
+    const ret = calcReturnDate($('fLeaveDate').value, $('fLeaveMonths').value);
+    $('fReturnPreview').textContent = ret ? ret.replace(/-/g, '.') : '-';
+  }
+  $('fLeaveDate').addEventListener('input', updateReturnPreview);
+  $('fLeaveMonths').addEventListener('input', updateReturnPreview);
+
+  function renderDraftLogs() {
+    $('attList').innerHTML = draftAttendance.length
+      ? draftAttendance.map((a, idx) => `
+        <div class="log-item">
+          <div>
+            <div class="log-date">${escapeHtml(a.date)} · ${escapeHtml(a.type)}</div>
+            <div class="log-body">${escapeHtml(a.note || '-')}</div>
+          </div>
+          <button type="button" class="btn btn-sm" data-del-att="${idx}">삭제</button>
+        </div>
+      `).join('')
+      : '<div class="empty-box">등록된 근태 기록이 없어요.</div>';
+
+    $('attList').querySelectorAll('[data-del-att]').forEach(b => {
+      b.addEventListener('click', () => {
+        draftAttendance.splice(Number(b.dataset.delAtt), 1);
+        renderDraftLogs();
+      });
+    });
+
+    $('memoList').innerHTML = draftMemos.length
+      ? draftMemos.map((m, idx) => `
+        <div class="log-item">
+          <div>
+            <div class="log-date">${escapeHtml(m.date)} · ${escapeHtml(m.type)}</div>
+            <div class="log-body">${escapeHtml(m.text)}</div>
+          </div>
+          <button type="button" class="btn btn-sm" data-del-memo="${idx}">삭제</button>
+        </div>
+      `).join('')
+      : '<div class="empty-box">등록된 특이사항이 없어요.</div>';
+
+    $('memoList').querySelectorAll('[data-del-memo]').forEach(b => {
+      b.addEventListener('click', () => {
+        draftMemos.splice(Number(b.dataset.delMemo), 1);
+        renderDraftLogs();
+      });
+    });
+  }
+
+  $('addAttBtn').addEventListener('click', () => {
+    const date = $('attDate').value || todayISO();
+    const type = $('attType').value;
+    const note = $('attNote').value.trim();
+    draftAttendance.unshift({ date, type, note });
+    $('attNote').value = '';
+    renderDraftLogs();
+  });
+
+  $('addMemoBtn').addEventListener('click', () => {
+    const date = $('memoDate').value || todayISO();
+    const type = $('memoType').value;
+    const text = $('memoText').value.trim();
+    if (!text) return;
+    draftMemos.unshift({ date, type, text });
+    $('memoText').value = '';
+    renderDraftLogs();
+  });
+
+  function openAddSheet(defaultRankType) {
+    editingId = null;
+    deleteConfirmArmed = false;
+    $('sheetTitle').textContent = defaultRankType === '간부' ? '간부 추가' : '사원 추가';
+    $('fRankType').value = defaultRankType;
+    $('fRole').value = defaultRankType === '간부' ? '매니저' : '사원';
+    setSingleChip('fTeamChips', '1계');
+    $('fName').value = '';
+    $('fGrade').value = '';
+    $('fEmpNo').value = '';
+    setSingleChip('fGenderChips', '남성');
+    $('fBirthYear').value = '';
+    $('fJoinDate').value = todayISO();
+    $('fTenurePreview').textContent = calcTenure($('fJoinDate').value).text;
+    $('fPhone').value = '';
+    setSingleChip('fReadChips', '미판');
+    $('fAddress').value = '';
+    setSingleChip('fEvalChips', '');
+    setMultiChips('fSkillChips', []);
+    setMultiChips('fLangChips', []);
+    draftPhoto = '';
+    draftAttendance = [];
+    draftMemos = [];
+    $('attDate').value = todayISO();
+    $('memoDate').value = todayISO();
+    $('inactiveSection').classList.add('hidden');
+    $('resignEditBox').classList.add('hidden');
+    $('leaveEditBox').classList.add('hidden');
+    $('fResignedDate').value = '';
+    $('fLeaveDate').value = '';
+    $('fLeaveMonths').value = '3';
+    $('restoreEmpBtn').classList.add('hidden');
+    $('deleteEmpBtn').classList.add('hidden');
+    $('formError').classList.add('hidden');
+    updatePhotoPreview();
+    renderDraftLogs();
+    switchSubTab('info');
+    $('empSheet').classList.add('open');
+  }
+
+  function openEditSheet(id) {
+    const emp = employees.find(e => e.id === id);
+    if (!emp) return;
+    editingId = emp.id;
+    deleteConfirmArmed = false;
+    $('sheetTitle').textContent = `${emp.name} 상세 정보`;
+    $('fRankType').value = emp.rankType || '사원';
+    $('fRole').value = emp.role || '';
+    setSingleChip('fTeamChips', emp.team || '1계');
+    $('fName').value = emp.name || '';
+    $('fGrade').value = emp.grade || '';
+    $('fEmpNo').value = emp.empNo || '';
+    setSingleChip('fGenderChips', emp.gender || '남성');
+    $('fBirthYear').value = emp.birthYear || '';
+    $('fJoinDate').value = emp.joinDate || '';
+    $('fTenurePreview').textContent = calcTenure(emp.joinDate).text;
+    $('fPhone').value = emp.phone || '';
+    setSingleChip('fReadChips', emp.readStatus || '미판');
+    $('fAddress').value = emp.address || '';
+    setSingleChip('fEvalChips', emp.prevEval || '');
+    setMultiChips('fSkillChips', emp.skills || []);
+    setMultiChips('fLangChips', emp.languages || []);
+    draftPhoto = emp.photo || '';
+    draftAttendance = (emp.attendance || []).slice();
+    draftMemos = (emp.memos || []).slice();
+    $('attDate').value = todayISO();
+    $('memoDate').value = todayISO();
+    const isRes = !!emp.resignedDate;
+    const isLeave = !!emp.leaveDate;
+    $('inactiveSection').classList.toggle('hidden', !(isRes || isLeave));
+    $('resignEditBox').classList.toggle('hidden', !isRes);
+    $('leaveEditBox').classList.toggle('hidden', !isLeave);
+    $('fResignedDate').value = emp.resignedDate || '';
+    $('fLeaveDate').value = emp.leaveDate || '';
+    $('fLeaveMonths').value = emp.leaveMonths || 3;
+    updateReturnPreview();
+    $('restoreEmpBtn').classList.toggle('hidden', !(isRes || isLeave));
+    $('deleteEmpBtn').textContent = '완전 삭제';
+    $('deleteEmpBtn').classList.remove('hidden');
+    $('formError').classList.add('hidden');
+    updatePhotoPreview();
+    renderDraftLogs();
+    switchSubTab('info');
+    $('empSheet').classList.add('open');
+  }
+
+  $('addExecBtn').addEventListener('click', () => openAddSheet('간부'));
+  $('addStaffBtn').addEventListener('click', () => openAddSheet('사원'));
+  $('closeSheetBtn').addEventListener('click', () => $('empSheet').classList.remove('open'));
+  $('empSheet').addEventListener('click', (e) => {
+    if (e.target === $('empSheet')) $('empSheet').classList.remove('open');
+  });
+
+  $('restoreEmpBtn').addEventListener('click', () => {
+    if (!editingId) return;
+    const existing = employees.find(e => e.id === editingId);
+    if (!existing) return;
+    delete existing.resignedDate;
+    delete existing.leaveDate;
+    delete existing.leaveMonths;
+    saveEmployee(existing);
+    $('empSheet').classList.remove('open');
+    renderAll();
+  });
+
+  $('deleteEmpBtn').addEventListener('click', () => {
+    if (!editingId) return;
+    if (!deleteConfirmArmed) {
+      deleteConfirmArmed = true;
+      $('deleteEmpBtn').textContent = '한 번 더 누르면 완전 삭제';
+      return;
+    }
+    removeEmployee(editingId);
+    $('empSheet').classList.remove('open');
+    renderAll();
+  });
+
+  $('saveEmpBtn').addEventListener('click', () => {
+    const existing = editingId ? employees.find(e => e.id === editingId) : null;
+    const name = $('fName').value.trim();
+    const joinDate = $('fJoinDate').value;
+    if (!name) {
+      $('formError').textContent = '이름을 입력해 주세요.';
+      $('formError').classList.remove('hidden');
+      switchSubTab('info');
+      return;
+    }
+    if (!joinDate) {
+      $('formError').textContent = '입사일을 입력해 주세요.';
+      $('formError').classList.remove('hidden');
+      switchSubTab('info');
+      return;
+    }
+    const emp = {
+      id: editingId || ('e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+      rankType: $('fRankType').value,
+      role: $('fRole').value.trim(),
+      team: getSingleChip('fTeamChips') || '1계',
+      name,
+      grade: $('fGrade').value,
+      empNo: $('fEmpNo').value.trim(),
+      gender: getSingleChip('fGenderChips') || '남성',
+      birthYear: $('fBirthYear').value.trim(),
+      joinDate,
+      phone: $('fPhone').value.trim(),
+      readStatus: getSingleChip('fReadChips') || '미판',
+      address: $('fAddress').value.trim(),
+      prevEval: getSingleChip('fEvalChips'),
+      skills: getMultiChips('fSkillChips'),
+      languages: getMultiChips('fLangChips'),
+      photo: draftPhoto,
+      attendance: draftAttendance,
+      memos: draftMemos,
+      resignedDate: existing && existing.resignedDate ? ($('fResignedDate').value || existing.resignedDate) : '',
+      leaveDate: existing && existing.leaveDate ? ($('fLeaveDate').value || existing.leaveDate) : '',
+      leaveMonths: existing && existing.leaveDate ? (parseInt($('fLeaveMonths').value, 10) || 3) : ''
+    };
+    saveEmployee(emp);
+    $('empSheet').classList.remove('open');
+    renderAll();
+  });
+
+  loadAll();
+  renderAll();
+})();
+</script>
+</body>
+</html>
